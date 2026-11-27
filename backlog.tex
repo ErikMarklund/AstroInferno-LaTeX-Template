@@ -82,7 +82,9 @@
 \section{Astro Inferno features}
 \subsection{Cosmetic}
 \begin{itemize}
-\item Right-adjusted left column (optional).\\
+\item Suppress logo, licence text in AIMakeElementTitlepage and
+  AIMakeElementTOC for cases where the template is used for non-Astro stuff.
+\item \onice{Right-adjusted left column (optional).}\\
   {\color{red} Not so simple without clumn-formatting packages. Leave
     for now and let users do manually with \RaggedLeft where wanted/possible.}
 \item[x] \so{Quote command to be used in AIMakeElementTitlepage, chapter
@@ -254,7 +256,8 @@
 
 \subsubsection{Experiment}
 \begin{itemize}
-\item multicol instead of twocolumn.\\
+\item Proper KATM boxes with faded lines.
+\item \onice{multicol instead of twocolumn.}\\
   {\color{red} Worth it? Unbalanced variant (multicols*) works in
     simple tests, but that removes some of the point of having
     it. Floats will not work. Main remaining benefit is that it
