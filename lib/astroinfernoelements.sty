@@ -17,8 +17,10 @@
   titlefont .initial:n = \AIfontAvalenRekas,
   quote .tl_set:N = \l__AI_titlepage_quote_tl,
   quote .initial:n = {},
-  %quotewidth .tl_set:N = \l__AI_titlepage_quotewidth_tl,
-  %quotewidth .initial:n = 0.25\textwidth
+  logo .bool_set:N = \l__AI_titlepage_logo_bool,
+  logo .initial:n = true,
+  licence .bool_set:N = \l__AI_titlepage_licence_bool,
+  licence .initial:n = true
 }
 
 \NewDocumentCommand\AIMakeElementTitlepage{O{} +m}
@@ -28,57 +30,82 @@
   \begin{center}
     \vspace*{\stretch{1}}
     { \l__AI_titlepage_titlefont_tl\selectfont #2\\}
-    \vspace{1.5cm}
-    \includegraphics[width=0.6\textwidth]{
-      \AIIsDarkMode
-      {"img/astro-inferno-logo-kit/Astro~Inferno~-~White.png"}
-      {"img/astro-inferno-logo-kit/Astro~Inferno~-~Black.png"}
-    }\par % Need this or maybe \newline, or else the logo will appear
+    \bool_if:nT {\l__AI_titlepage_logo_bool} {
+      \vspace{1.5cm}
+      \includegraphics[width=0.6\textwidth]{
+        \AIIsDarkMode
+        {"img/astro-inferno-logo-kit/Astro~Inferno~-~White.png"}
+        {"img/astro-inferno-logo-kit/Astro~Inferno~-~Black.png"}
+      }\par % Need this or maybe \newline, or else the logo will appear
           % to the right of the text that follows.
-    \vspace{1.5cm}
+      \vspace{1.5cm}
+    }
     \hfill
-    %\begin{minipage}[t]{\l__AI_titlepage_quotewidth_tl}
-      {
-      %  \it \AIquoteFont
-        \l__AI_titlepage_quote_tl
-      }
-    %\end{minipage}
+    {
+      \l__AI_titlepage_quote_tl
+    }
     \hfill\null
     \vspace*{\stretch{2}}\par
-    \hfill
-    \begin{minipage}[t]{0.7\textwidth}
-      {
-        \begin{AISidebar}{}
-          \AIcopyright*
-        \end{AISidebar}
-      }
-    \end{minipage}
-    \hfill\null
+    \bool_if:nT {\l__AI_titlepage_licence_bool} {
+      \hfill
+      \begin{minipage}[t]{0.7\textwidth}
+        {
+          \begin{AISidebar}{}
+            \AIcopyright*
+          \end{AISidebar}
+        }
+      \end{minipage}
+      \hfill\null
+    }
   \end{center}
 }
 
 % ======== TOC from example.tex ========
-% No arguments or options
-\NewDocumentCommand\AIMakeElementTOCpage{}
+\int_new:N \l__AI_tocpage_colsafter_int
+
+\keys_define:nn { astroinferno / elements / tocpage }
 {
+  logo .bool_set:N = \l__AI_tocpage_logo_bool,
+  logo .initial:n = true,
+  % colsafter determines if TOC ends with onecolumn or twocolumn (defailt)
+  colsafter .choice:,
+  colsafter .choices:nn =
+  {1, 2}
+  { \int_set:Nn \l__AI_tocpage_colsafter_int {#1} },
+  colsafter .initial:n = 2
+}
+
+\NewDocumentCommand\AIMakeElementTOCpage{O{}}
+{
+  \keys_set:nn { astroinferno / elements / tocpage } {#1}
+
   \begingroup
   \let\clearpage\null % Temporarily disable \clearpage to allow an image to be added below the TOC.
   \tableofcontents
-  \onecolumn{
-    \begin{center}
-      \vfill
-      % Choose coven image based on dark/light mode
-      \includegraphics[width=0.3\columnwidth]{\AIIsDarkMode
-        {"img/astro-inferno-logo-kit/Astro~Inferno~-~Coven~White.png"}
-        {"img/astro-inferno-logo-kit/Astro~Inferno~-~Coven~Black.png"}
-      }
-    \end{center}
-    \vspace{2cm}
+  % Astro Coven logo unless turned off.
+  \bool_if:nT {\l__AI_tocpage_logo_bool} {
+    \onecolumn{
+      \begin{center}
+        \vfill
+        % Choose coven image based on dark/light mode
+        \includegraphics[width=0.3\columnwidth]{\AIIsDarkMode
+          {"img/astro-inferno-logo-kit/Astro~Inferno~-~Coven~White.png"}
+          {"img/astro-inferno-logo-kit/Astro~Inferno~-~Coven~Black.png"}
+        }
+      \end{center}
+      \vspace{2cm}
+    }
   }
   \endgroup
   \clearpage % Needed for longer TOCs. Doesn't matter for shorter
   % ones. Also needed as TOC's own \clearpage was disabled above.
-  \twocolumn
+  %
+  % Continue with onecolumn or twocoloumn
+  \int_case:nn \l__AI_tocpage_colsafter_int
+  {
+    { 1 } {\onecolumn}
+    { 2 } {\twocolumn}
+  }
 }
 
 % ======== Page with centered image used as final page in example.tex ========
