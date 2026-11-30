@@ -48,10 +48,24 @@
   \AIReadAloudClearBoxstyle
 }
 
+% ====== AIKATMbox ====================
+\NewDocumentCommand\AIKATMboxAddBoxstyle {m} {
+  \tcbset{ AI_katmbox_extra/.append~style={#1} }
+}
+
+\NewDocumentCommand\AIKATMboxClearBoxstyle {} {
+  \tcbset{ AI_katmbox_extra/.style={} }
+}
+
+\NewDocumentCommand\AIKATMboxDefaultBoxstyle {} {
+  \AIKATMboxClearBoxstyle
+}
+
 % Initialize modifiers to clean states
 \AISidebarDefaultBoxstyle
 \AICommentDefaultBoxstyle
 \AIReadAloudDefaultBoxstyle
+\AIKATMboxDefaultBoxstyle
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Unified Base Style Definitions
@@ -132,6 +146,12 @@
     fonttitle            = \AIFontReadAloud,
     fontupper         = \AIFontReadAloud,
     fontlower         = \AIFontReadAloud,
+  },
+
+  % --- BASE KATM BOX STYLE ---
+  % For this one we do most of the setup in AIboxstyleKATM
+  AI_katmbox_base/.style = {
+    AIboxstyleKATM
   }
 }
 
@@ -165,3 +185,14 @@
 {
   \end{tcolorbox}
 }
+
+% --- AIKATMbox Environment ---
+% We use this for katm-style AIMonster elements etc.
+\NewDocumentEnvironment {AIKATMbox} { O{} +m}
+{
+  \begin{tcolorbox}[ AI_katmbox_base, AI_katmbox_extra,  title = {#2}, #1 ]
+}
+{
+  \end{tcolorbox}
+}
+

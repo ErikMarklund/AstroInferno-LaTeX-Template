@@ -166,47 +166,6 @@
   \vspace{\baselineskip} % Add vertical space after the harvest/loot
 }
 
-
-% Used for setting how much the box extends outside column margins
-\dim_new:N \l__katm_extend_dim
-
-\NewDocumentCommand{\__put_in_katm_box} { O{} +m }
-{
-  \dim_set:Nn \l__katm_extend_dim {0.35cm}
-  \begin{tcolorbox}[
-    enhanced~jigsaw, 
-    unbreakable,
-    parbox       = false, 
-    arc = 0.2cm,
-    arc~is~angular,
-    left~skip = -\l__katm_extend_dim,   % extend a bit to the sides of the column
-    right~skip = -\l__katm_extend_dim,
-    boxrule      = 0.5pt,
-    titlerule      = 0pt,
-    beforeafter~skip  = 0.135cm,
-    toptitle     = 2pt,
-    bottomtitle = 2pt,
-    boxsep       = 3pt,
-    left         = 6pt,
-    right        = 6pt,
-    top          = 0pt,
-    bottom       = 6pt,
-    fonttitle = \fontsize{16}{14} \AIfontMuara,
-    center~title,
-    colframe  = AIkatmboxtext,
-    coltitle     = AIkatmboxtext,
-    colback    = AIkatmboxtransp,
-    colbacktitle    = AIkatmboxtransp,
-    coltext = AIwhite,
-    opacityfill = 0.8, % deduced from katm pdf
-    opacitytext = 1,
-    opacityframe = 1,
-    #1
-    ]
-    {#2}
-  \end{tcolorbox}
-}
-
 % Used by the internal (end)trouble rendering functions.
 \tl_new:N \l__trouble_narrative_tl
 \tl_new:N \l__trouble_description_tl
@@ -270,8 +229,7 @@
 \NewDocumentCommand{\__katm_troubles}{ m m m }
 {
   % Troubles
-  \__put_in_katm_box[title = Trouble]
-  {
+  \begin{AIKATMbox}{Trouble}
     \small
     \begin{itemize}
       \AINestedUnroll{#1} {
@@ -286,11 +244,10 @@
         }
       }
     \end{itemize}
-  }
+  \end{AIKATMbox}
 
   % End troubles
-  \__put_in_katm_box[title = End Trouble]
-  {
+  \begin{AIKATMbox}{End~Trouble}
     \small
     \begin{itemize}
       \AINestedUnroll{#2} {
@@ -311,13 +268,12 @@
         }
       }
     \end{itemize}
-  }
+  \end{AIKATMbox}
 
   % Make weakness box if non-empty weakness option
   \tl_if_eq:VnF {\l_monster_weakness_tl} {}
   {
-    \__put_in_katm_box[title = Weakness]
-    {
+    \begin{AIKATMbox}{Weakness}
       \color{AIkatmboxteal}
       \small
       \begin{itemize}
@@ -327,7 +283,7 @@
           \tl_if_empty:NF \l__trouble_mechanics_tl {\textbf{:}~{\color{AIwhite} \l__trouble_mechanics_tl}}
         }
       \end{itemize}
-    }
+    \end{AIKATMbox}
   }
   \vspace{0.15cm}
 }

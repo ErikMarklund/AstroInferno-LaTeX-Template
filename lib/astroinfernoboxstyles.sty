@@ -99,3 +99,38 @@
   }
 }
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% KATM box style
+%
+\tcbset{
+  AIboxstyleKATM/.style = {
+    unbreakable,
+    parbox       = false,
+    enhanced~jigsaw,
+    left~skip = -0.35cm,   % extend a bit to the sides of the column
+    right~skip = -0.35cm,
+    beforeafter~skip  = 0.135cm,
+    left         = 6pt,
+    right        = 6pt,
+    top          = 0pt,
+    bottom       = 6pt,
+    rounded~corners, % Needed for arc
+    arc = 0.2cm,
+    arc~is~angular,
+    boxrule      = 0.5pt,
+    titlerule      = 0pt,
+    toptitle     = 2pt,
+    bottomtitle = 2pt,
+    boxsep       = 3pt,
+    fonttitle = \fontsize{16}{14} \AIfontMuara,
+    center~title,
+    colframe  = AIkatmboxtext,
+    coltitle     = AIkatmboxtext,
+    colback    = AIkatmboxtransp,
+    colbacktitle    = AIkatmboxtransp,
+    coltext = AIwhite,
+    opacityfill = 0.8, % deduced from katm pdf
+    opacitytext = 1,
+    opacityframe = 1,
+  }
+}

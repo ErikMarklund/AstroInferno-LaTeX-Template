@@ -13,6 +13,17 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 
 ### Added
 
+* New box environment AIKATMbox.
+* New box style AIboxstyleKATM.
+* Logos and licence text can be suppresed in pre-made titlepage and TOC.
+* One- or twocolumn mode after TOC chosen with colsafter option.
+
+### Changed
+
+## [1.1.4] - 2026-11-26
+
+### Added
+
 * \AIQuote for consisten quotes e.g. under chapter headings.
 * astrobase.tex was added as a starting point for new Astro Inferno documents.
 

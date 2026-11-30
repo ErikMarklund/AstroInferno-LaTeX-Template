@@ -89,6 +89,7 @@
 \RequirePackage {lib/astroinfernosymbols}    % Load document symbols
 \RequirePackage {lib/astroinfernotikzsymbols}    % Load document symbols
 \RequirePackage {lib/astroinfernodarkpages}  % Fiat lux
+\RequirePackage {lib/astroinfernoboxstyles}  % boxstyles
 
 % Conditionally load deprecated code for backwards compatibility
 \bool_if:NF \l__AI_no_deprecated_code_bool
@@ -96,7 +97,6 @@
 
 % Main modules in alphabetical order
 \RequirePackage {lib/astroinfernobox}
-\RequirePackage {lib/astroinfernoboxstyles}  % boxstyles
 \RequirePackage {lib/astroinfernoelements}   % ready-made elements
 \RequirePackage {lib/astroinfernoheader}     % fancy headers and footers
 \RequirePackage {lib/astroinfernomaster}     % masters
