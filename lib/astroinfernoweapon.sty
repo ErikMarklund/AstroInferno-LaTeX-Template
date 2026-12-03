@@ -15,7 +15,7 @@
   right       = 0pt,
   sharp~corners,
   opacityback = 0,
-  fontupper   = \AIFontWeaponBody,
+  fontupper   = \AIFontWeaponBody, % Default overridden by __AI_weapon_style_options
   fontlower   = \AIFontWeaponBody,
   coltext = AIcolourMode,
   #1
@@ -46,24 +46,37 @@
 \str_new:N  \l_weapon_title_str
 \str_set:Nn  \l_weapon_title_str {unset}
 
-\NewDocumentEnvironment{AIWeapon}{O{} m }
-{
-    \str_set:Nn  \l_weapon_title_str {#2}
-    \begin{__AIWeapon}[#1]
-  }
-  {
-  \end{__AIWeapon}
-  }
+% Holds the weapon style. Currently accepting: core, katm.
+\str_new:N \l_weapon_style_str
+\str_set:Nn \l_weapon_style_str {unset}
 
-\NewDocumentEnvironment{AIWeapon*}{O{} m }
-  {
-    \str_set:Nn  \l_weapon_title_str {#2}
-    \begin{__AIWeapon}[float*=b, width=\textwidth, #1]
+
+% Define per-style tcolorbox overrides
+\tcbset{
+  AI_weapon_style_core/.style = {},
+  AI_weapon_style_katm/.style = {fontupper=\normalfont},
+}
+
+\NewDocumentEnvironment{AIWeapon}{O{} O{core} m }
+{
+  \str_set:Nn \l_weapon_style_str {#2}
+  \str_set:Nn  \l_weapon_title_str {#3}
+  \begin{__AIWeapon}[AI_weapon_style_#2, #1]
   }
   {
   \end{__AIWeapon}
+}
+
+\NewDocumentEnvironment{AIWeapon*}{O{} O{core} m }
+{
+  \str_set:Nn \l_weapon_style_str {#2}
+  \str_set:Nn  \l_weapon_title_str {#3}
+  \begin{__AIWeapon}[float*=b, width=\textwidth, AI_weapon_style_#2, #1]
   }
-  
+  {
+  \end{__AIWeapon}
+}
+
 \keys_define:nn { astroinferno / weapon / weapondata }
 {
   % We want this to set up the font for the title.
@@ -73,6 +86,11 @@
   fonttitle .initial:n = \l__AI_weapon_title_family_tl,
   titlestyle .code:n = {\tl_set:Nn \l_weapon_titlestyle_tl { #1 \selectfont }},
   titlestyle .initial:n = \l__AI_weapon_title_style_tl,
+  titlegap .dim_set:N = \l_weapon_titlegap_dim, % gap between title baseline and box edge. KATM only.
+  titlegap .initial:n = 0.3cm,
+  titlegap .value_required:n = true,
+  decorcolour .tl_set:N  = \l_weapon_decorcolour_tl, % Only used by katm for now. Sets frame and description colour.
+  decorcolour .initial:n = {},
   % 
   description .tl_set:N  = \l_weapon_description_tl,
   description .initial:n  = unknown,
@@ -105,6 +123,11 @@
   %
   imagecode .tl_set:N  = \l_weapon_imagecode_tl,
   imagecode .initial:n  = {},
+  % lore only relevant for katm, printed under all stats and features.
+  % mechanics is an AINested, lore is just text.
+  lore .tl_set:N = \l_weapon_lore_tl,
+  lore .initial:n = {},
+  lore .value_required:n = true,
 }
 
 \dim_new:N \l_lmargin_dim % page-spanning variant should have a space before title
@@ -129,8 +152,9 @@
 \box_new:N \l_right_box
 \dim_new:N \l_max_height_dim
 
-% Starred version for page-spanning layout (not implemented)
-\NewDocumentCommand{\AIWeaponData}{s o}
+% Long and complicated internal function for rendering core rulebook style.
+% Starred version for page-spanning variant.
+\NewDocumentCommand{\__AIWeaponData_core}{s o}
 {
   \group_begin:
   \keys_set:nn { astroinferno / weapon / weapondata } {#2}
@@ -301,3 +325,90 @@
 
   \group_end:
 }
+
+\dim_new:N \l_katm_title_height_dim
+\box_new:N \l_katm_title_box
+\tl_new:N \l_katm_title_text
+
+\NewDocumentCommand{\__AIWeaponData_katm}{s o}
+{
+  \keys_set:nn { astroinferno / weapon / weapondata } {#2}
+
+  % Print title
+  % For spatious fonts that extend over the KATM box, we need to
+  % render the title AFTER the box. Fiddly, but doable:
+  % 1. Render title in a virtual box
+  % 2. Create space above KATM box
+  % 3. Render title using overlay with KATM box.
+
+  % 1. Render title in a virtual box
+  \tl_set:Nn \l_katm_title_text {
+    \l_weapon_fonttitle_tl
+    \l_weapon_titlestyle_tl
+    \l_weapon_title_str
+  }
+  \vbox_set:Nn \l_katm_title_box { \centering \tl_use:N \l_katm_title_text }
+  
+  % 2. Create space above KATM box
+  % 2a. Measure height
+  \dim_set:Nn \l_katm_title_height_dim { \box_ht:N \l_katm_title_box }
+  % 2b. Create the space
+  \vspace*{\dim_eval:n {\l_katm_title_height_dim + + \l_weapon_titlegap_dim} }
+  
+  % Make katm box
+  \begin{AIKATMbox}[
+    notitle,
+    colframe=\l_weapon_decorcolour_tl,
+    left = 15pt,
+    right = 15pt,
+    top = 15pt,
+    bottom = 8pt,
+    % Use overlay to render the title
+    overlay={
+      \node[
+      anchor=base,
+      inner~sep=0pt,
+      yshift=\l_weapon_titlegap_dim,
+      text~width=\linewidth,
+      align=center
+      ] at (frame.north) {
+        \tl_use:N \l_katm_title_text
+      };
+    } ] {}
+    \begin{center}
+      {
+        \color{\l_weapon_decorcolour_tl}
+        \AIfontMuara\Large
+        \AITier{\l_weapon_tier_int}~\l_weapon_description_tl
+      }\\[0.1cm]
+      %
+      % Print stats
+      \begin{tabular}{c c c c c c}
+        \textbf{\scriptsize ATT} & \textbf{\scriptsize AGM} & \textbf{\scriptsize DAM} & \textbf{\scriptsize TGT} & \textbf{\scriptsize GRADE} & \textbf{\scriptsize SKILL} \\
+        \l_weapon_attack_int & \l_weapon_augment_int & \l_weapon_damage_int & \l_weapon_targets_int & \l_weapon_grade_int & \l_weapon_skill_str
+      \end{tabular}\\[0.4cm]
+      %
+      % Print mechanics
+      \AINestedUnroll { \l_weapon_features_tl } {
+        (\AIUnrolledE{1}:~\AIUnrolledE{2})\\
+      }
+    \end{center}
+    \vspace{0.3cm}
+    %
+    % Print lore
+    \l_weapon_lore_tl
+  \end{AIKATMbox}
+}
+
+% Starred version for page-spanning layout (not implemented)
+\NewDocumentCommand{\AIWeaponData}{s o}
+{
+  % Choose code path by glueing "__AIWeaponData_" and \l_weapon_style_str,
+  % and using it as a command. Assumes that the corresponding command exists,
+  % so currently core and katm are the only valid options.
+  \bool_if:nTF {#1}
+  { \use:c { __AIWeaponData_ \l_weapon_style_str } * [#2] }
+  { \use:c { __AIWeaponData_ \l_weapon_style_str } [#2] }
+}
+
+\ExplSyntaxOff

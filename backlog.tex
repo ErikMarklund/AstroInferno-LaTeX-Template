@@ -167,13 +167,16 @@
 
 \subsection{Functionality}
 \begin{itemize}
-\item KATM weapons.
+\item Page-spanning KATM weapons.
   
 \item \onice{ Make option to automatically exclude personal-use fonts.\\
   {\color{red} A bit tricky with all different font licences.}}
 \item \onice{ Simple column-balancing feature.\\
   {\color{red} Not simple. Forget it (for now at least)}}
 
+\item[x] \so{KATM weapons.}\\
+  \fixnote{AIWeapon environment now takes a second optional argument:
+    core or katm. Only single-column is implemented for katm yet.}
 \item[x] \so{General KATM box style.}\\
   \fixnote{AIboxstyleKATM and box type AIKATMbox
     implemented. AIMonster now uses these.}
@@ -288,6 +291,8 @@
 
 \subsection{Issues} \label{sec:issues}
 \begin{itemize}
+  \item AIMakeDark/-Light[backgroundfill=smt] works, but subsequent
+    calls without backgroundfill yields an error.
   \item Chapter headings in appendix placed too low. Noticed in Escape from Delos.
   \item[x] \so{Investigate why readaloud-style doesn't automatically change to
     current mode colour with AIquoteFont. Same for sidebar.}\\
