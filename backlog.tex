@@ -82,13 +82,19 @@
 \section{Astro Inferno features}
 \subsection{Cosmetic}
 \begin{itemize}
-\item[x] \so{Suppress logo, licence text in AIMakeElementTitlepage and
-    AIMakeElementTOC for cases where the template is used for non-Astro stuff.}
-  \fixnote{AIMakeElementsTitlepage and -TOC have new options to turn off logo.
-    The former can also turn of licence banner, the latter can now end with one- or twocolumnmode}
+
 \item \onice{Right-adjusted left column (optional).}\\
   {\color{red} Not so simple without clumn-formatting packages. Leave
     for now and let users do manually with \RaggedLeft where wanted/possible.}
+
+\item[x] \so{Fancy KATM box, which generalises the KATM weapon box: A KATM
+    box with the title printed above as overlay.}\\
+  \fixnote{AIFancyKATMbox now available. Wrapper for
+    AIKATMbox. AIWeaponData now uses this for the katm code path.}
+\item[x] \so{Suppress logo, licence text in AIMakeElementTitlepage and
+    AIMakeElementTOC for cases where the template is used for non-Astro stuff.}\\
+  \fixnote{AIMakeElementsTitlepage and -TOC have new options to turn off logo.
+    The former can also turn of licence banner, the latter can now end with one- or twocolumnmode}
 \item[x] \so{Quote command to be used in AIMakeElementTitlepage, chapter
     aftercode, or on its own.}\\
   \fixnote{AIQuote does this now. Replaced all relevant custom quotes in example.tex}

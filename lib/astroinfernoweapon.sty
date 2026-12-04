@@ -82,8 +82,8 @@
   % We want this to set up the font for the title.
   % We should do the same to set a default size, otherwise overriding the default font
   % will lead to a tiny font.
-  fonttitle .code:n = {\tl_set:Nn \l_weapon_fonttitle_tl { #1 \selectfont }},
-  fonttitle .initial:n = \l__AI_weapon_title_family_tl,
+  titlefont .code:n = {\tl_set:Nn \l_weapon_titlefont_tl { #1 \selectfont }},
+  titlefont .initial:n = \l__AI_weapon_title_family_tl,
   titlestyle .code:n = {\tl_set:Nn \l_weapon_titlestyle_tl { #1 \selectfont }},
   titlestyle .initial:n = \l__AI_weapon_title_style_tl,
   titlegap .dim_set:N = \l_weapon_titlegap_dim, % gap between title baseline and box edge. KATM only.
@@ -205,20 +205,19 @@
   \bool_if:NTF {#1} {
     \hspace{\l_lmargin_dim}
     \begin{minipage}[t]{\l_titlebox_dim}
-      {\l_weapon_titlestyle_tl \l_weapon_fonttitle_tl \vspace{-0.25ex}}
+      {\l_weapon_titlestyle_tl \l_weapon_titlefont_tl \vspace{-0.25ex}}
       % \vspace to force top-edge alignment, and to raise the title
       % text slightly, because there is some emptiness above the letters.
-      {\l_weapon_titlestyle_tl \l_weapon_fonttitle_tl \l_weapon_title_str\\[0.3cm]}
+      {\l_weapon_titlestyle_tl \l_weapon_titlefont_tl \l_weapon_title_str\\[0.3cm]}
       {\fontsize{10}{12} \latoblack \MakeUppercase {
           {\textls[180]{\AITier{\l_weapon_tier_int}}}\\[0.5mm]
           {\textls[180]{\l_weapon_description_tl}}
         }
       }
-
     \end{minipage} \hspace{\l_backstep_dim}
   } {
     \begin{center}
-      {\l_weapon_titlestyle_tl \l_weapon_fonttitle_tl \l_weapon_title_str}\\[0.2cm]
+      {\l_weapon_titlestyle_tl \l_weapon_titlefont_tl \l_weapon_title_str}\\[0.2cm]
       {\fontsize{10}{12} \latoblack \MakeUppercase {
           \textls[180]{\AITier{\l_weapon_tier_int}}\\[0.5mm]
           \textls[180]{{\l_weapon_description_tl}}\\
@@ -334,47 +333,18 @@
 {
   \keys_set:nn { astroinferno / weapon / weapondata } {#2}
 
-  % Print title
-  % For spatious fonts that extend over the KATM box, we need to
-  % render the title AFTER the box. Fiddly, but doable:
-  % 1. Render title in a virtual box
-  % 2. Create space above KATM box
-  % 3. Render title using overlay with KATM box.
-
-  % 1. Render title in a virtual box
-  \tl_set:Nn \l_katm_title_text {
-    \l_weapon_fonttitle_tl
-    \l_weapon_titlestyle_tl
-    \l_weapon_title_str
-  }
-  \vbox_set:Nn \l_katm_title_box { \centering \tl_use:N \l_katm_title_text }
-  
-  % 2. Create space above KATM box
-  % 2a. Measure height
-  \dim_set:Nn \l_katm_title_height_dim { \box_ht:N \l_katm_title_box }
-  % 2b. Create the space
-  \vspace*{\dim_eval:n {\l_katm_title_height_dim + + \l_weapon_titlegap_dim} }
-  
-  % Make katm box
-  \begin{AIKATMbox}[
-    notitle,
+  % We rely on AIFancyKATMbox, passing a few keys and overriding a few
+  % defaults to mimic weapon boxes in KATM.
+  \begin{AIFancyKATMbox}[
+    titlefont = \l_weapon_titlefont_tl,
+    titlestyle = \l_weapon_titlestyle_tl,
     colframe=\l_weapon_decorcolour_tl,
     left = 15pt,
     right = 15pt,
     top = 15pt,
     bottom = 8pt,
-    % Use overlay to render the title
-    overlay={
-      \node[
-      anchor=base,
-      inner~sep=0pt,
-      yshift=\l_weapon_titlegap_dim,
-      text~width=\linewidth,
-      align=center
-      ] at (frame.north) {
-        \tl_use:N \l_katm_title_text
-      };
-    } ] {}
+    ] {\l_weapon_title_str}
+
     \begin{center}
       {
         \color{\l_weapon_decorcolour_tl}
@@ -397,7 +367,7 @@
     %
     % Print lore
     \l_weapon_lore_tl
-  \end{AIKATMbox}
+  \end{AIFancyKATMbox}
 }
 
 % Starred version for page-spanning layout (not implemented)

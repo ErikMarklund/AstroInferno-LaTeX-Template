@@ -196,3 +196,94 @@
   \end{tcolorbox}
 }
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Derived box type environments. Wrappers with extras.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ++++++++++ AIFancyKATMbox ++++++++++
+% A KATMbox with the title printed above, allowing overlapping
+% spiky fonts (like FeatherGraphy).
+% Originally excised from AIWeapon(Data)'s katm codepath and is now a
+% general box type that can be used for other things.
+% AIWeaponData now a wrapper for AIFancyKATMbox.
+
+\tl_new:N \l__fancykatm_titletext_tl
+\dim_new:N \l__fancykatm_titleheight_dim
+\box_new:N \l__fancykatm_title_box
+\tl_new:N \l__fancykatm_tcb_options_tl
+\tl_clear:N \l__fancykatm_tcb_options_tl
+
+\keys_define:nn { astroinferno / box / fancykatmbox }
+{
+  titlefont  .tl_set:N  = \l__fancykatm_titlefont_tl,
+  titlefont  .initial:n = \AIoldenglishFont,
+  titlestyle .tl_set:N  = \l__fancykatm_titlestyle_tl,
+  titlestyle .initial:n = \fontsize{50}{60},
+  titlegap   .dim_set:N = \l__fancykatm_titlegap_dim,
+  titlegap   .initial:n = { 0.3cm },
+  %
+  % This to forward any unrecognized keys to AIKATMbox.
+  % Should therefore be tcolorbox keys.
+  unknown .code:n = {
+    \tl_if_empty:VTF \l_keys_value_tl {
+      % Standalone keys without value
+      \tl_put_right:Nx \l__fancykatm_tcb_options_tl { , \exp_not:V \l_keys_key_str }
+    } {
+      % Key = Value
+      \tl_put_right:Nx \l__fancykatm_tcb_options_tl
+      { , \exp_not:V \l_keys_key_str = { \exp_not:V \l_keys_value_tl } }
+    }
+  }
+}
+
+\NewDocumentEnvironment{AIFancyKATMbox}{ O{} +m }
+{
+  \keys_set:nn { astroinferno / box / fancykatmbox } { #1 }
+
+  % Print title
+  % For spatious fonts that extend over the KATM box, we need to
+  % render the title AFTER the box. Fiddly, but doable:
+  % 1. Render title in a virtual box
+  % 2. Create space above KATM box
+  % 3. Render title using overlay with KATM box.
+
+  % 1. Render title in a virtual box
+  \tl_set:Nn \l__fancykatm_titletext_tl {
+    \l__fancykatm_titlefont_tl
+    \l__fancykatm_titlestyle_tl
+    #2
+  }
+  \vbox_set:Nn \l__fancykatm_title_box { \centering \tl_use:N \l__fancykatm_titletext_tl }
+
+  % 2. Create space above KATM box
+  % 2a. Measure height above baseline. Use for tcolorbox 'enlarge top by' option.
+  \dim_set:Nn \l__fancykatm_titleheight_dim { \box_ht:N \l__fancykatm_title_box }
+
+  % Put inside \use:x to expand everything, otherwise
+  % \l__katm_tcb_options_tl will be unexpanded and not a recognised key.
+  \use:x {
+    \begin{AIKATMbox}[
+      notitle,
+      % Use default KATMbox keys except overlay to render title,
+      % notitle, and 'enlarge top by' to create space above for the title.
+      enlarge~top~by = \dim_eval:n { \l__fancykatm_titleheight_dim + \l__fancykatm_titlegap_dim },
+      overlay={
+        \exp_not:N \node[
+        anchor=base,
+        inner~sep=0pt,
+        yshift=\dim_use:N \l__fancykatm_titlegap_dim,
+        text~width=\exp_not:N \linewidth,
+        align=center
+        ] at (frame.north) {
+          \exp_not:V \l__fancykatm_titletext_tl
+        };
+      }
+      \exp_not:V \l__fancykatm_tcb_options_tl
+      ] {}
+    }
+  }
+% ----
+  {
+  \end{AIKATMbox}
+}
