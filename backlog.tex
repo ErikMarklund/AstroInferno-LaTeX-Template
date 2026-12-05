@@ -297,9 +297,20 @@
 
 \subsection{Issues} \label{sec:issues}
 \begin{itemize}
-  \item AIMakeDark/-Light[backgroundfill=smt] works, but subsequent
-    calls without backgroundfill yields an error.
   \item Chapter headings in appendix placed too low. Noticed in Escape from Delos.
+  \item[x] \so{AIMakeDark/-Light[backgroundfill=smt] works, but subsequent
+      calls without backgroundfill yields an error.}\\
+    \fixnote{
+      \begin{itemize}
+        \item Old value for backgroundfill lingered, now automatically cleared.
+        \item Replaced RemoveFromHook\{shipout/background\} with
+          ClearShipoutPictureBG from eso-pic, which works better with
+          the AddToShipoutPictureBG (also eso-pic) and keeps the
+          handling entirely within eso-pic.
+        \item Now expanding variables in call to AIPlaceNewBackground
+          to avoid problems due to asynchrounous shipout.
+        \end{itemize}
+      }
   \item[x] \so{Investigate why readaloud-style doesn't automatically change to
     current mode colour with AIquoteFont. Same for sidebar.}\\
   \fixnote{Fixed with refactoring of mode colours and boxes.}

@@ -17,8 +17,14 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 * New box style AIboxstyleKATM.
 * Logos and licence text can be suppresed in pre-made titlepage and TOC.
 * One- or twocolumn mode after TOC chosen with colsafter option.
+* KATM style weapons with \AIWeapon[][katm]{}. Second optional
+  argument defaults to core, which is core rulebook style.
+* New box type \AIFancyKATMbox, wrapper for AIKATMbox and a
+  generalisation of the KATM-style AIWeapon for arbitrary content.
 
 ### Changed
+
+* Fixed issue with \AIMakeDark/-Light causing an error after \AIMakeDark/-Light[backgroundfill=somecolour].
 
 ## [1.1.4] - 2026-11-26
 

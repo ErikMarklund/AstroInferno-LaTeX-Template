@@ -38,7 +38,8 @@
 % Second optional argument is passed straight to \AIDarkColours.
 \NewDocumentCommand{\AIMakeDark} {s O{} O{}}
 {
-
+  % Must clear \l_dark_backgroundfill_tl if it already had a value from previous calls.
+  \tl_clear:N \l_dark_backgroundfill_tl
   \keys_set:nn { astroinferno / darkpages / dark } {text, background, backgroundfill, #2}
 
   \bool_set_true:N \g_AI_dark_mode_bool
@@ -47,10 +48,11 @@
   \AISSetGlobalColour{\l_dark_text_tl}
   \AIDarkColours[#3]
   \tl_if_empty:NTF \l_dark_backgroundfill_tl
+  % Need to expand these, otherwise we ruin the shipout, which happens asynchronously.
   { % use background image
-    \AIPlaceNewBackground{\l_dark_background_tl}
+    \exp_args:NV \AIPlaceNewBackground{\l_dark_background_tl}
   } { % Use solid colour
-    \AIPlaceNewBackgroundColour{\l_dark_backgroundfill_tl}
+    \exp_args:NV \AIPlaceNewBackgroundColour{\l_dark_backgroundfill_tl}
   }
 }
 
@@ -73,8 +75,8 @@
 
 \NewDocumentCommand{\AIMakeLight} {s O{} O{}}
 {
-
-  % First reset the keys to defaults
+  % Must clear \l_light_backgroundfill_tl if it already had a value from previous calls.
+  \tl_clear:N \l_light_backgroundfill_tl
   \keys_set:nn { astroinferno / darkpages / light } {text, background, backgroundfill, #2}
 
   \bool_set_false:N \g_AI_dark_mode_bool
@@ -83,10 +85,11 @@
   \AISSetGlobalColour{\l_light_text_tl}
   \AILightColours[#3]
   \tl_if_empty:NTF \l_light_backgroundfill_tl
+  % Need to expand these, otherwise we ruin the shipout, which happens asynchronously.
   { % use background image
-    \AIPlaceNewBackground{\l_light_background_tl}
+    \exp_args:NV \AIPlaceNewBackground{\l_light_background_tl}
   } { % Use solid colour
-    \AIPlaceNewBackgroundColour{\l_light_backgroundfill_tl}
+    \exp_args:NV \AIPlaceNewBackgroundColour{\l_light_backgroundfill_tl}
   }
 }
 
@@ -94,7 +97,7 @@
 %
 \NewDocumentCommand{\AIPlaceNewBackground} {s m}
 {
-  \RemoveFromHook{shipout/background} % Must clear earlier background, or the page number position will be broken.
+  \ClearShipoutPictureBG % Clear earlier background
   \bool_if:NTF{#1} {
     \AddToShipoutPictureBG*{
       \AtPageLowerLeft{
@@ -112,7 +115,7 @@
 
 \NewDocumentCommand{\AIPlaceNewBackgroundColour} {s m}
 {
-  \RemoveFromHook{shipout/background} % Must clear earlier background, or the page number position will be broken.
+  \ClearShipoutPictureBG % Clear earlier background
   \bool_if:NTF{#1} {
     \AddToShipoutPictureBG*{
       \begin{tikzpicture}[remember~picture,overlay]
