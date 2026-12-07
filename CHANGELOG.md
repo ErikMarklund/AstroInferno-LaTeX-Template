@@ -27,6 +27,7 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 ### Changed
 
 * Fixed issue with \AIMakeDark/-Light causing an error after \AIMakeDark/-Light[backgroundfill=somecolour].
+* Using package cuted
 
 ## [1.1.4] - 2026-11-26
 
