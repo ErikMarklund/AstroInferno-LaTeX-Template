@@ -32,6 +32,7 @@
 \RequirePackage {eso-pic}
 \RequirePackage {luacolor}
 \RequirePackage [indent=0cm]{parskip}
+\RequirePackage {cuted} % Additional control over one-/twocolumn modes.
 
 \sys_if_engine_luatex:T
   {
