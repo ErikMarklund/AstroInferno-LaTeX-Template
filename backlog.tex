@@ -173,13 +173,19 @@
 
 \subsection{Functionality}
 \begin{itemize}
-\item Page-spanning KATM weapons.
-  
+\item Modularise AIMonster(Data) so that the different components can
+  be rendered individually. CAVAE LUNAE III in KATM (p. 34) would probabaly
+  require this, and other elaborate adversaries might too.
+\item Make AIWeapon keep track of starred/nonstarred, so that
+  AIWeaponData can be used for both variants (making AIWeaponData* redundant).
+
 \item \onice{ Make option to automatically exclude personal-use fonts.\\
   {\color{red} A bit tricky with all different font licences.}}
 \item \onice{ Simple column-balancing feature.\\
   {\color{red} Not simple. Forget it (for now at least)}}
 
+\item[x] \so{Page-spanning KATM weapons.}\\
+  \fixnote{AIWeapon* and AIWeapondata* implemented.}
 \item[x] \so{KATM weapons.}\\
   \fixnote{AIWeapon environment now takes a second optional argument:
     core or katm. Only single-column is implemented for katm yet.}

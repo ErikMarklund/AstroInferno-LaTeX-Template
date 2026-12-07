@@ -19,6 +19,8 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 * One- or twocolumn mode after TOC chosen with colsafter option.
 * KATM style weapons with \AIWeapon[][katm]{}. Second optional
   argument defaults to core, which is core rulebook style.
+* \AIWeapon* now does page-wide weapon float also with katm.
+* Caption can be rendered for \AIWeapon[][katm], starred and unstarred.
 * New box type \AIFancyKATMbox, wrapper for AIKATMbox and a
   generalisation of the KATM-style AIWeapon for arbitrary content.
 

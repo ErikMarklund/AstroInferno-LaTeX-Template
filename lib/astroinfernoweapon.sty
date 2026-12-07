@@ -71,7 +71,7 @@
 {
   \str_set:Nn \l_weapon_style_str {#2}
   \str_set:Nn  \l_weapon_title_str {#3}
-  \begin{__AIWeapon}[float*=b, width=\textwidth, AI_weapon_style_#2, #1]
+  \begin{__AIWeapon}[float*=tb, width=\textwidth, AI_weapon_style_#2, #1]
   }
   {
   \end{__AIWeapon}
@@ -128,6 +128,13 @@
   lore .tl_set:N = \l_weapon_lore_tl,
   lore .initial:n = {},
   lore .value_required:n = true,
+  % Cation for katm weapons.
+  caption . tl_set:N = \l_weapon_caption_tl,
+  caption .initial:n = {},
+  caption .value_required:n = true,
+  captionstyle . tl_set:N = \l_weapon_captionstyle_tl,
+  captionstyle .initial:n = {\centering \it \AIquoteFont},
+  captionstyle .value_required:n = true
 }
 
 \dim_new:N \l_lmargin_dim % page-spanning variant should have a space before title
@@ -161,7 +168,7 @@
 
   % Inject image code here
   \tl_if_empty:NF \l_weapon_imagecode_tl { \tl_use:N \l_weapon_imagecode_tl \par}
-  
+
   % Some things are constant.
   \settowidth{\l_statbox_dim}{\latoblack STATS}
   % \settowidth{\l_datatextbox_dim}{Augment}
@@ -327,12 +334,21 @@
 
 \dim_new:N \l_katm_title_height_dim
 \box_new:N \l_katm_title_box
-\tl_new:N \l_katm_title_text
 
 \NewDocumentCommand{\__AIWeaponData_katm}{s o}
 {
   \keys_set:nn { astroinferno / weapon / weapondata } {#2}
 
+  % Inject image code here
+  \tl_if_empty:NF \l_weapon_imagecode_tl { \tl_use:N \l_weapon_imagecode_tl \par}
+
+  % Starred version should float, be full-witdth.
+
+  \bool_if:NTF #1
+  % 0.5\textwidth for now. Adjust later? Make adjustable?
+  % nobeforeafter and bottom to solve alignment with right caption.
+  { \tcbset{ AI_katm_weapon_variant/.style = { width = 0.5\textwidth, nobeforeafter, box~align = bottom, } } }
+  { \tcbset{ AI_katm_weapon_variant/.style = {} } }
   % We rely on AIFancyKATMbox, passing a few keys and overriding a few
   % defaults to mimic weapon boxes in KATM.
   \begin{AIFancyKATMbox}[
@@ -343,6 +359,7 @@
     right = 15pt,
     top = 15pt,
     bottom = 8pt,
+    AI_katm_weapon_variant
     ] {\l_weapon_title_str}
 
     \begin{center}
@@ -368,6 +385,21 @@
     % Print lore
     \l_weapon_lore_tl
   \end{AIFancyKATMbox}
+  %
+  \bool_if:NTF #1 {
+    \hfill
+    \begin{minipage}[b]{0.45\textwidth}
+      \l_weapon_captionstyle_tl \selectfont
+      \l_weapon_caption_tl
+      \par\vspace{6pt} % To raise it slightly.
+    \end{minipage}
+  } {
+    \vspace*{0.2cm}
+    \begin{minipage}[t]{\columnwidth}
+      \l_weapon_captionstyle_tl \selectfont
+      \l_weapon_caption_tl
+    \end{minipage}
+  }\\
 }
 
 % Starred version for page-spanning layout (not implemented)
