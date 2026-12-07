@@ -13,6 +13,12 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 
 ### Added
 
+### Changed
+
+## [1.1.5] - 2026-12-07
+
+### Added
+
 * New box environment AIKATMbox.
 * New box style AIboxstyleKATM.
 * Logos and licence text can be suppresed in pre-made titlepage and TOC.
