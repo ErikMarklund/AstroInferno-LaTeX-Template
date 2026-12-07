@@ -394,11 +394,13 @@
       \par\vspace{6pt} % To raise it slightly.
     \end{minipage}
   } {
-    \vspace*{0.2cm}
-    \begin{minipage}[t]{\columnwidth}
-      \l_weapon_captionstyle_tl \selectfont
-      \l_weapon_caption_tl
-    \end{minipage}
+    \tl_if_empty:NF \l_weapon_caption_tl {
+      \vspace*{0.2cm}
+      \begin{minipage}[t]{\columnwidth}
+        \l_weapon_captionstyle_tl \selectfont
+        \l_weapon_caption_tl
+      \end{minipage}
+    }
   }\\
 }
 
