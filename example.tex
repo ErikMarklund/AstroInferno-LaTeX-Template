@@ -314,7 +314,9 @@ This ditch has a board spanning it. Someone has rubbed it down with grease.
 \AISubArea{Gate}
 The gate is four meters wide and twice as tall. An ominous portcullis looking like a guillotine blade hangs over any souls passing through.
 
-\chapter{Boxes and Tables} \label{ch:text_boxes}
+\AINextChapterBefore[1.5cm]{}
+\AINextChapterAfter[1cm][1cm]{\AIQuote[adjust=c, source=-Hellraiser]{The box. You opened it. We came.}}
+\chapter{Boxes} \label{ch:text_boxes}
 
 \section{Text Boxes}
 The module has three environments for setting text apart so that it is drawn to the reader's attention. |AIReadAloud| is used for text that a game master would read aloud.
@@ -340,10 +342,32 @@ The |AISidebar| is not breakable and is best used floated toward a page corner a
 Each box environment is defined as a |tcolorbox|, and can thus be customised
 via |tcolorbox| options. A number of ready-made box styles are
 described in section~\ref{sec:boxstyles}, \textbf{\nameref{sec:boxstyles}}.
-
 \newpage % Actually new column
-\section{Tables}
-The |AITable| colours the even rows and is set to the width of a line by default.
+\subsection{The Key and the Machine}
+The Key and the Machine introduced a new style for various elements and the Infernal \LaTeX{} provides boxes in a similar style.
+They are not exactly the same style, largely due to the elaborate Tikz code required for that.
+A decision was made to make a simpler box style that can be extended in the future depending on urge/demand.
+
+\vspace{0.3cm}
+\begin{AIKATMbox}{AIKATMbox}
+  This is an |AIKATMbox|, which resembles the Key-and-the-Machine style.
+  It takes the title as one mandatory argument (which can be empty), and optional tcolorbox options just like the other boxees.
+\end{AIKATMbox}
+
+\vspace{0.3cm}
+\begin{AIFancyKATMbox}[titlefont=\AIfontBeryllium, titlestyle=\fontsize{30}{36}\selectfont]{AIFancyKATMbox}
+  This is the fancy version, which is a generalisation of the weapon stat boxes in The Key and the Machine.
+  \begin{AITable}[header=Special keys, fatfirst=false, afterspace=false]{lX}
+    |titlefont| & set the font for the title \\
+    |titlestyle| & colour, size, etc. \\
+    |titlegap| & the gap between top of box and title
+  \end{AITable}
+\end{AIFancyKATMbox}
+
+% \newpage % Actually new column
+\chapter{Tables} \label{ch:tables}
+The |AITable| environment is provided for consistent table looks.
+It colours the even rows and is set to the width of a line by default.
 
 \begin{AITable}[header=Nice Table]{XX}
     Table head  & Table head \\
@@ -353,7 +377,7 @@ The |AITable| colours the even rows and is set to the width of a line by default
 \end{AITable}
 
 Odd and/or even rows can have transparent background.
-\begin{AITable}[header=Nice Table, colourodd]{XX}
+\begin{AITable}[header=Nice Table, coloureven]{XX}
     Table head  & Table head \\
     Some value  & Some value \\
     Some value  & Some value \\
@@ -808,7 +832,9 @@ blessings = {
 }
 \chapter{Weapons} \label{ch:weapons}
 % We place this AIWeapon already here, or it will probably render on a separate page.
-\begin{AIWeapon*}{Cyclopean club}
+\begin{strip}
+  \vspace{1cm}
+\begin{AIWeapon*}[nofloat]{Cyclopean club}
   \AIWeaponData*[
   titlestyle={\fontsize{39}{42}},
   description={Titan great hammer of the Sea},
@@ -837,7 +863,7 @@ blessings = {
   }
   ]
 \end{AIWeapon*}
-\begin{AIWeapon*}{Sultr}
+\begin{AIWeapon*}[nofloat]{Sultr}
   \AIWeaponData*[
   description={Myrkheim knife of Samael},
   tier=3,
@@ -848,6 +874,7 @@ blessings = {
   skill=Slashing,
   features={Chaotic > 3~targets hit ; Dirty > Blueargh!}]
 \end{AIWeapon*}
+\end{strip}
 
 \noindent
 There is an |AIWeapon| environment for typesetting weapons in
@@ -858,7 +885,7 @@ the Gear section of the Rulebook.
 To get the page-spanning variant, use |AIweapon*|, which creates a float that spans both columns,
 resembling weapons under the Gear section in the Rulebook (see below).
 As always, float placement can be tricky to control, especially in twocolumn mode,
-so be patient and wait with perfecting the positioning until the document is close to finalised.
+so be patient and wait with perfecting the positioning until the document is close to finalised. See KATM-style weapons on the next page, where it is described how |split| can help placement.
 
 A crude and blasphemous way to display an image is implemented.
 See |example.tex| source code.
@@ -875,6 +902,102 @@ See |example.tex| source code.
   skill=Slashing,
   features={Quick > 2~targets hit/~\AIspsymbol~spent ; Sharp > Yikes!}]
 \end{AIWeapon}
+
+\AIMakeDark
+\begin{strip}
+  \section{Key-and-the-Machine-Style Weapons}\label{sec:KATMweapons}
+  \vspace*{1.5cm}
+  \begin{AIWeapon*}[nofloat][katm]{Tomteklubba}
+  \AIWeaponData*[
+  titlefont = \AIoldenglishFont,
+  titlestyle = \fontsize{45}{56},
+  decorcolour = AIdeepred,
+  tier = 2,
+  description = Lollipop,
+  attack = 0,
+  augment = 1,
+  damage = 3,
+  targets = 2,
+  grade = -1,
+  skill = Crushing,
+  features = {
+    Sweet and hard > Tooth health -2 on botch},
+  lore = {Most often seen as a rock hard blood red caramel block with a beechwood
+    handle. However, it sometimes appears in other colours for reasons
+    we might never know.},
+  caption = {The origins of the Tomteklubba is shrouded in
+    mystery. Its rough shapes indicate a truly ancient past.
+    Some say it was once one of the Eternals, others say it
+    predates them. Once, the Tomteklubba splintered the mouth of Fenrir so badly that
+    Ragnar\"{o}k was postponed for seven years.},
+  imagecode = {
+    \smash{
+      \hspace{6cm}
+      \raisebox{-4cm} {
+        \includegraphics[width=0.7\textwidth]{img/Tomteklubba.png}
+      }
+    }
+  }
+  ]
+\end{AIWeapon*}
+\vspace{0.25cm}
+\end{strip}
+We can also do Key-and-the-Machine-style weapons by providing a second
+optional argument |katm| (|core| is default, gives Core Rulebook style):
+|\AIWeapon*[...][katm]{name}|.
+KATM-style |\AIWeaponData| has two additional keys |caption| and |captionstyle|
+that adds and controls a caption, respectively.
+
+The single-column weapon does not exist in Key and the Machine (nor in the Core Rulebook),
+but we provide one anyway, which is invoked by unstarred |\AIWeapon[...][katm]{name}|.
+Its caption is rendered under the stat box instead of to the right.
+
+\subsection{Placing Wide Weapons}
+Placement of floats is, by \LaTeX{} design, largely left to the rendering engine.
+However, for Astro Inferno documents it is often desirable to have more control, which is difficult to achieve, especially in twocolumn mode.
+One relaively simple solution is to enclose the |\AIWeapon*| inside a |strip| environment from the |cuted| package,
+which the Infernal \LaTeX{} loads by default.
+|strip| excempts its contents from twocolumn mode and renders it across both columns:
+
+\begin{lstlisting}
+\begin{strip}
+  \begin{AIWeapon*}[nofloat][katm]{Tomteklubba}
+    \AIWeaponData*[
+    ...
+    ]
+  \end{AIWeapon*}
+\end{strip}
+\end{lstlisting}
+
+Here, the |\AIWeapon*| must be made a non-float with the |nofloat| option.
+This is how the Tomteklubba was put at the top of this page.
+See |cuted| documentation for details.
+\vfill
+
+\begin{AIWeapon}[][katm]{Dumleklubba}
+  \AIWeaponData[
+  titlefont = \AIoldenglishFont,
+  titlestyle = \fontsize{45}{56},
+  decorcolour = AIorange,
+  tier = 1,
+  description = Fudge stick,
+  attack = 0,
+  augment = 1,
+  damage = 2,
+  targets = 4,
+  grade = -2,
+  skill = Finesse,
+  features = {
+    Sweet > Tooth health -1 on botch;
+    Sticky > Will stain pocket if unwrapped},
+  lore = {Wooden shaft, clad in fudge and chocolate. Forged deep in the chocolate mines of the Fazer king. Marquis Kimaris's all-time favourite.},
+  caption = {Dumleklubba is the third stage in the Dumle life cycle.
+    When fertilised, a Dumle egg grows and forms a fudge crysalis with protective layers of chocolate and a thin colourful genesis foil.
+  Eventually, the fully formed Dumleklubba emerges, with a new, thicker foil and a wooden stake impaling its still chocolate-covered fudge body. The crysalis is a highly coveted by the Gingerbread Witches, who use them in their charm rituals.}
+  ]
+\end{AIWeapon}
+
+\AIMakeLight
 
 \part{Customisation} \label{part:customization}
 
@@ -1150,6 +1273,10 @@ The Red Gods demanded it.
   >\$ sudo kill all humans
 \end{AIComment}
 
+\subsection{KATM}
+\begin{AIComment}[AIboxstyleKATM] {Key and the Machine}
+  Also available as box style.
+\end{AIComment}
 
 \AIMakeElementImagepage[
 image=img/astro-inferno-logo-kit/Astrogram,
