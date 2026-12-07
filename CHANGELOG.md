@@ -13,6 +13,17 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 
 ### Added
 
+* missing image
+
+### Changed
+
+* \AIWeaponData* removed. \AIWeapon stores starred/unstarred so
+  \AIWeaponData can be used for both cases.
+
+## [1.1.6] - 2026-12-07
+
+### Added
+
 ### Changed
 
 ## [1.1.5] - 2026-12-07
