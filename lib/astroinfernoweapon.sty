@@ -50,6 +50,9 @@
 \str_new:N \l_weapon_style_str
 \str_set:Nn \l_weapon_style_str {unset}
 
+% Keeps track of whether starred or unstarred AIWeapon was called.
+\bool_new:N \l_weapon_star_bool
+\bool_set_false:N \l_weapon_star_bool
 
 % Define per-style tcolorbox overrides
 \tcbset{
@@ -61,6 +64,7 @@
 {
   \str_set:Nn \l_weapon_style_str {#2}
   \str_set:Nn  \l_weapon_title_str {#3}
+  \bool_set_false:N \l_weapon_star_bool
   \begin{__AIWeapon}[AI_weapon_style_#2, #1]
   }
   {
@@ -71,6 +75,7 @@
 {
   \str_set:Nn \l_weapon_style_str {#2}
   \str_set:Nn  \l_weapon_title_str {#3}
+  \bool_set_true:N \l_weapon_star_bool
   \begin{__AIWeapon}[float*=tb, width=\textwidth, AI_weapon_style_#2, #1]
   }
   {
@@ -161,10 +166,10 @@
 
 % Long and complicated internal function for rendering core rulebook style.
 % Starred version for page-spanning variant.
-\NewDocumentCommand{\__AIWeaponData_core}{s o}
+\NewDocumentCommand{\__AIWeaponData_core}{o}
 {
   \group_begin:
-  \keys_set:nn { astroinferno / weapon / weapondata } {#2}
+  \keys_set:nn { astroinferno / weapon / weapondata } {#1}
 
   % Inject image code here
   \tl_if_empty:NF \l_weapon_imagecode_tl { \tl_use:N \l_weapon_imagecode_tl \par}
@@ -179,7 +184,7 @@
   \dim_set:Nn \l_minitextgap_dim {0.05cm}
   \dim_set:Nn \l_featureboxpad_dim {0.1cm}
   
-  \bool_if:NTF {#1} {
+  \bool_if:NTF \l_weapon_star_bool {
     \dim_set:Nn \l_lmargin_dim {0.65cm}
     \dim_set:Nn \l_rmargin_dim {0.67cm}
     \dim_set:Nn \l_titlebox_dim {0.508\linewidth}
@@ -209,7 +214,7 @@
   \dim_set:Nn \l_databoxframe_dim {\l_databox_dim + 2\l_minitextgap_dim}
   \dim_set:Nn \l_featureboxframe_dim {\l_featurebox_dim + 2\l_minitextgap_dim}
 
-  \bool_if:NTF {#1} {
+  \bool_if:NTF \l_weapon_star_bool {
     \hspace{\l_lmargin_dim}
     \begin{minipage}[t]{\l_titlebox_dim}
       {\l_weapon_titlestyle_tl \l_weapon_titlefont_tl \vspace{-0.25ex}}
@@ -335,16 +340,16 @@
 \dim_new:N \l_katm_title_height_dim
 \box_new:N \l_katm_title_box
 
-\NewDocumentCommand{\__AIWeaponData_katm}{s o}
+\NewDocumentCommand{\__AIWeaponData_katm}{o}
 {
-  \keys_set:nn { astroinferno / weapon / weapondata } {#2}
+  \keys_set:nn { astroinferno / weapon / weapondata } {#1}
 
   % Inject image code here
   \tl_if_empty:NF \l_weapon_imagecode_tl { \tl_use:N \l_weapon_imagecode_tl \par}
 
   % Starred version should float, be full-witdth.
 
-  \bool_if:NTF #1
+  \bool_if:NTF \l_weapon_star_bool
   % 0.5\textwidth for now. Adjust later? Make adjustable?
   % nobeforeafter and bottom to solve alignment with right caption.
   { \tcbset{ AI_katm_weapon_variant/.style = { width = 0.5\textwidth, nobeforeafter, box~align = bottom, } } }
@@ -386,7 +391,7 @@
     \l_weapon_lore_tl
   \end{AIFancyKATMbox}
   %
-  \bool_if:NTF #1 {
+  \bool_if:NTF \l_weapon_star_bool {
     \hfill
     \begin{minipage}[b]{0.45\textwidth}
       \l_weapon_captionstyle_tl \selectfont
@@ -404,15 +409,12 @@
   }\\
 }
 
-% Starred version for page-spanning layout (not implemented)
-\NewDocumentCommand{\AIWeaponData}{s o}
+\NewDocumentCommand{\AIWeaponData}{o}
 {
   % Choose code path by glueing "__AIWeaponData_" and \l_weapon_style_str,
   % and using it as a command. Assumes that the corresponding command exists,
   % so currently core and katm are the only valid options.
-  \bool_if:nTF {#1}
-  { \use:c { __AIWeaponData_ \l_weapon_style_str } * [#2] }
-  { \use:c { __AIWeaponData_ \l_weapon_style_str } [#2] }
+  \use:c { __AIWeaponData_ \l_weapon_style_str } [#1]
 }
 
 \ExplSyntaxOff
