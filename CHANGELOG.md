@@ -13,6 +13,8 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 
 ### Added
 
+* \AIWeaponStyle{style} changes weapon style globally.
+
 ### Changed
 
 * AIWeapon changed its arguments. The style (core/katm) used to be a

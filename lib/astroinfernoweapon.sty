@@ -1,5 +1,12 @@
 \ExplSyntaxOn
 
+\tl_new:N \l_weapon_global_style_tl
+\tl_set:Nn \l_weapon_global_style_tl {core}
+\NewDocumentCommand{\AIWeaponStyle} {m}
+{
+  \tl_set:Nn \l_weapon_global_style_tl {#1}
+}
+
 % Proper environment for Astro Inferno weapons.
 
 \DeclareTColorBox {__AIWeapon} { O{} }
@@ -56,10 +63,6 @@
 \str_new:N  \l_weapon_title_str
 \str_set:Nn  \l_weapon_title_str {unset}
 
-% Holds the weapon style. Currently accepting: core, katm.
-\str_new:N \l_weapon_style_str
-\str_set:Nn \l_weapon_style_str {unset}
-
 % Keeps track of whether starred or unstarred AIWeapon was called.
 \bool_new:N \l_weapon_star_bool
 \bool_set_false:N \l_weapon_star_bool
@@ -73,11 +76,9 @@
 % Define keys for the AIWeapon optional argument, stores unknown options for later.
 \keys_define:nn { astroinferno / weapon / specific }
 {
-  weaponstyle .choice:,
-  weaponstyle / core .code:n = { \str_set:Nn \l_weapon_style_str { core } },
-  weaponstyle / katm .code:n = { \str_set:Nn \l_weapon_style_str { katm } },
-  weaponstyle .initial:n = core,
-  weaponstyle .value_required:n = true,
+  weaponstyle .choices:nn = { {}, core, katm }
+  { \tl_set:Nn \l_weapon_style_tl {#1} },
+  weaponstyle .initial:n = {},
 
   % Catch everything else and append it to the remaining options list
   unknown .code:n = {
@@ -94,12 +95,14 @@
 \cs_new_protected:Npn \__weapon_begin:Nnn #1#2#3
 {
   \bool_set_eq:NN \l_weapon_star_bool #1
-  \str_set:Nn \l_weapon_style_str { core }
   \str_set:Nn \l_weapon_title_str {#3}
   \tl_clear:N \l__weapon_tcb_options_tl
 
   % Extract weaponstyle=... and collect remaining options
   \keys_set:nn { astroinferno / weapon / specific } {#2}
+
+  \tl_if_empty:NT \l_weapon_style_tl
+  { \tl_set:NV \l_weapon_style_tl \l_weapon_global_style_tl }
 
   % Build the exact option list in the order __AIWeapon expects:
   % [float*=tb, width=\textwidth,] AI_weapon_style_<style>, <remaining #1>
@@ -108,7 +111,7 @@
       [
       \bool_if:NT \l_weapon_star_bool
       { float*=tb, width=\exp_not:N \textwidth, } % Extra options specific for starred version.
-      AI_weapon_style_ \str_use:N \l_weapon_style_str ,
+      AI_weapon_style_ \tl_use:N \l_weapon_style_tl ,
       \exp_not:V \l__weapon_tcb_options_tl
       ]
   }
@@ -453,10 +456,10 @@
 
 \NewDocumentCommand{\AIWeaponData}{o}
 {
-  % Choose code path by glueing "__AIWeaponData_" and \l_weapon_style_str,
+  % Choose code path by glueing "__AIWeaponData_" and \l_weapon_style_tl,
   % and using it as a command. Assumes that the corresponding command exists,
   % so currently core and katm are the only valid options.
-  \use:c { __AIWeaponData_ \l_weapon_style_str } [#1]
+  \use:c { __AIWeaponData_ \l_weapon_style_tl } [#1]
 }
 
 \ExplSyntaxOff
