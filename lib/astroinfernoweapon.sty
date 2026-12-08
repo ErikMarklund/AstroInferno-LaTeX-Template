@@ -41,6 +41,16 @@
   #1
 }{#2}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The AIWeapon environment
+%
+% It takes tcolorbox options, AND specific options (only core/katm for now).
+% We need to strip the specific options early, then pass on the remaining options.
+
+% Variable to store options to be passed on.
+\tl_new:N \l__weapon_tcb_options_l
+
 % We need a variable to store the title passed to the wrapper environment AIWeapon,
 % Then read the variable in AIWeaponData.
 \str_new:N  \l_weapon_title_str
@@ -60,27 +70,59 @@
   AI_weapon_style_katm/.style = {fontupper=\normalfont},
 }
 
-\NewDocumentEnvironment{AIWeapon}{O{} O{core} m }
+% Define keys for the AIWeapon optional argument, stores unknown options for later.
+\keys_define:nn { astroinferno / weapon / specific }
 {
-  \str_set:Nn \l_weapon_style_str {#2}
-  \str_set:Nn  \l_weapon_title_str {#3}
-  \bool_set_false:N \l_weapon_star_bool
-  \begin{__AIWeapon}[AI_weapon_style_#2, #1]
+  weaponstyle .choice:,
+  weaponstyle / core .code:n = { \str_set:Nn \l_weapon_style_str { core } },
+  weaponstyle / katm .code:n = { \str_set:Nn \l_weapon_style_str { katm } },
+  weaponstyle .initial:n = core,
+  weaponstyle .value_required:n = true,
+
+  % Catch everything else and append it to the remaining options list
+  unknown .code:n = {
+    \tl_put_right:Nx \l__weapon_tcb_options_tl {
+      \exp_not:V \l_keys_key_str
+      % Preserve '= value' if the unknown option had a value
+      \tl_if_blank:nF {#1} { = { \exp_not:n {#1} } } ,
+    }
   }
-  {
-  \end{__AIWeapon}
 }
 
-\NewDocumentEnvironment{AIWeapon*}{O{} O{core} m }
+% Shared helper function used by AIWeapon(*) to avoid code redundancy.
+% #1 = star bool, #2 = optional arguments, #3 = title
+\cs_new_protected:Npn \__weapon_begin:Nnn #1#2#3
 {
-  \str_set:Nn \l_weapon_style_str {#2}
-  \str_set:Nn  \l_weapon_title_str {#3}
-  \bool_set_true:N \l_weapon_star_bool
-  \begin{__AIWeapon}[float*=tb, width=\textwidth, AI_weapon_style_#2, #1]
+  \bool_set_eq:NN \l_weapon_star_bool #1
+  \str_set:Nn \l_weapon_style_str { core }
+  \str_set:Nn \l_weapon_title_str {#3}
+  \tl_clear:N \l__weapon_tcb_options_tl
+
+  % Extract weaponstyle=... and collect remaining options
+  \keys_set:nn { astroinferno / weapon / specific } {#2}
+
+  % Build the exact option list in the order __AIWeapon expects:
+  % [float*=tb, width=\textwidth,] AI_weapon_style_<style>, <remaining #1>
+  \use:x {
+    \exp_not:N \begin{__AIWeapon}
+      [
+      \bool_if:NT \l_weapon_star_bool
+      { float*=tb, width=\exp_not:N \textwidth, } % Extra options specific for starred version.
+      AI_weapon_style_ \str_use:N \l_weapon_style_str ,
+      \exp_not:V \l__weapon_tcb_options_tl
+      ]
   }
-  {
-  \end{__AIWeapon}
 }
+
+% These call helper function \__weapon_begin to set up begin part.
+\NewDocumentEnvironment{AIWeapon}{ O{} m }
+{ \__weapon_begin:Nnn \c_false_bool {#1} {#2} }
+{ \end{__AIWeapon} }
+
+\NewDocumentEnvironment{AIWeapon*}{ O{} m }
+{ \__weapon_begin:Nnn \c_true_bool {#1} {#2} }
+{ \end{__AIWeapon} }
+
 
 \keys_define:nn { astroinferno / weapon / weapondata }
 {
@@ -134,10 +176,10 @@
   lore .initial:n = {},
   lore .value_required:n = true,
   % Cation for katm weapons.
-  caption . tl_set:N = \l_weapon_caption_tl,
+  caption .tl_set:N = \l_weapon_caption_tl,
   caption .initial:n = {},
   caption .value_required:n = true,
-  captionstyle . tl_set:N = \l_weapon_captionstyle_tl,
+  captionstyle .tl_set:N = \l_weapon_captionstyle_tl,
   captionstyle .initial:n = {\centering \it \AIquoteFont},
   captionstyle .value_required:n = true
 }

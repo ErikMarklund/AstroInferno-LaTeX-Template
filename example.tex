@@ -907,7 +907,7 @@ See |example.tex| source code.
 \begin{strip}
   \section{Key-and-the-Machine-Style Weapons}\label{sec:KATMweapons}
   \vspace*{1.5cm}
-  \begin{AIWeapon*}[nofloat][katm]{Tomteklubba}
+  \begin{AIWeapon*}[nofloat, weaponstyle=katm]{Tomteklubba}
   \AIWeaponData[
   titlefont = \AIoldenglishFont,
   titlestyle = \fontsize{45}{56},
@@ -925,9 +925,9 @@ See |example.tex| source code.
   lore = {Most often seen as a rock hard blood red caramel block with a beechwood
     handle. However, it sometimes appears in other colours for reasons
     we might never know.},
-  caption = {The origins of the Tomteklubba is shrouded in
-    mystery. Its rough shapes indicate a truly ancient past.
-    Some say it was once one of the Eternals, others say it
+  caption = {The origins of the Tomteklubba are shrouded in
+    mystery. Its primitive shapes indicate a pre-historic past.
+    Some say it was one of the Eternals, others say it
     predates them. Once, the Tomteklubba splintered the mouth of Fenrir so badly that
     Ragnar\"{o}k was postponed for seven years. (Image: own work)},
   imagecode = {
@@ -942,14 +942,14 @@ See |example.tex| source code.
 \end{AIWeapon*}
 \vspace{0.25cm}
 \end{strip}
-We can also do Key-and-the-Machine-style weapons by providing a second
-optional argument |katm| (|core| is default, gives Core Rulebook style):
-|\AIWeapon*[...][katm]{name}|.
+We can also do Key-and-the-Machine-style weapons with the
+optional argument |weaponstyle=katm| (|core| is default, gives Core Rulebook style):
+|\AIWeapon*[weaponstyle=katm]{name}|.
 KATM-style |\AIWeaponData| has two additional keys |caption| and |captionstyle|
 that adds and controls a caption, respectively.
 
-The single-column weapon does not exist in Key and the Machine (nor in the Core Rulebook),
-but we provide one anyway, which is invoked by unstarred |\AIWeapon[...][katm]{name}|.
+The single-column weapon does not exist in The Key and the Machine (nor in the Core Rulebook),
+but we provide one anyway with unstarred |AIWeapon[weaponstyle=katm]{name}|.
 Its caption is rendered under the stat box instead of to the right.
 
 \subsection{Placing Wide Weapons}
@@ -961,7 +961,8 @@ which the Infernal \LaTeX{} loads by default.
 
 \begin{lstlisting}
 \begin{strip}
-  \begin{AIWeapon*}[nofloat][katm]{Tomteklubba}
+  \begin{AIWeapon*}
+    [nofloat,weaponstyle=katm]{Tomteklubba}
     \AIWeaponData[
     ...
     ]
@@ -974,7 +975,7 @@ This is how the Tomteklubba was put at the top of this page.
 See |cuted| documentation for details.
 \vfill
 
-\begin{AIWeapon}[][katm]{Dumleklubba}
+\begin{AIWeapon}[weaponstyle=katm]{Dumleklubba}
   \AIWeaponData[
   titlefont = \AIoldenglishFont,
   titlestyle = \fontsize{45}{56},
@@ -993,7 +994,7 @@ See |cuted| documentation for details.
   lore = {Wooden shaft, clad in fudge and chocolate. Forged deep in the chocolate mines of the Fazer king. Marquis Kimaris's all-time favourite.},
   caption = {Dumleklubba is the third stage in the Dumle life cycle.
     When fertilised, a Dumle egg grows and forms a fudge crysalis with protective layers of chocolate and a thin colourful genesis foil.
-  Eventually, the fully formed Dumleklubba emerges, with a new, thicker foil and a wooden stake impaling its still chocolate-covered fudge body. The crysalis is a highly coveted by the Gingerbread Witches, who use them in their charm rituals.}
+  Eventually, the fully formed Dumleklubba emerges, with a new, thicker foil and a wooden stake impaling its still chocolate-covered fudge body. The crysalis is highly coveted by the Gingerbread Witches, who use them in secret rituals.}
   ]
 \end{AIWeapon}
 

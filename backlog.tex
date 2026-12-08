@@ -179,13 +179,17 @@
 \item Modularise AIMonster(Data) so that the different components can
   be rendered individually. CAVAE LUNAE III in KATM (p. 34) would probabaly
   require this, and other elaborate adversaries might too.
-\item Make AIWeapon have only one optional argument, where katm/core is not passed on to the tcolorbox.
+\item Implement a command that sets the default style for weapons in the same way it is done for monsters.
+\item Make AIMonster more like AIWeapon, in that it takes a monsterstyle key,
+  and store that value for AIMonsterData.
   
 \item \onice{ Make option to automatically exclude personal-use fonts.\\
   {\color{red} A bit tricky with all different font licences.}}
 \item \onice{ Simple column-balancing feature.\\
   {\color{red} Not simple. Forget it (for now at least)}}
 
+\item[x] \so{Make AIWeapon have only one optional argument, where katm/core is not passed on to the tcolorbox.}\\
+  \fixnote{New only one optional argument (with keys). Use |weaponstyle=katm| for katm weapon style.}
 \item[x] \so{Make AIWeapon keep track of starred/nonstarred, so that
     AIWeaponData can be used for both variants (making AIWeaponData* redundant).}\\
   \fixnote{As described. Use |AIWeaponData| for both starred and unstarred |AIWeapon|}
