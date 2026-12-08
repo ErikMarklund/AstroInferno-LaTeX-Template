@@ -1,7 +1,7 @@
 \ExplSyntaxOn
 
 \tl_new:N \l_monster_global_style_tl
-
+\tl_set:Nn \l_monster_global_style_tl {core}
 \NewDocumentCommand{\AIMonsterStyle} {m}
 {
   \tl_set:Nn \l_monster_global_style_tl {#1}
