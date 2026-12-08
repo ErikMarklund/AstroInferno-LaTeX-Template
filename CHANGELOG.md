@@ -23,6 +23,10 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
   \begin{AIWeapon}[..., weaponstyle=katm]{name}.
 * Adversaries get their style through a key provided to AIMonster, not
   AIMonsterData like before (similar to AIWeapon above).
+* AIMonster now takes the monster name as a mandatory argument. Used
+  to be a key provided to AIMonsterData.
+* AIMonsterHarvest now also takes the name as a mandatory argument
+  (consequence of the name key being removed from AIMonsterData).
 
 ## [1.1.6] - 2026-12-07
 

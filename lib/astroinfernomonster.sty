@@ -13,10 +13,6 @@
 
 \keys_define:nn { astroinferno / monster / monsterdata }
 {
-  % We want this to set up the font for the title.
-  name .tl_set:N  = \l_monster_name_tl,
-  name .initial:n  = -~unknown~-,
-  name .value_required:n = true,
   % titlepreamble is code inserted at the start of the title.
   % For example, \rule{0pt}{1cm} to insert a strut to regulate effective height,
   % which is useful for alignment of side-by-side adversaries with different
@@ -110,13 +106,17 @@
   monsterstyle .initial:n = {},
 }
 
-\NewDocumentEnvironment{AIMonster} { O{} }
+\tl_new:N \l_monster_name_tl
+
+\NewDocumentEnvironment{AIMonster} { O{} m }
 {
   \keys_set:nn { astroinferno / monster / general } {#1}
 
   % Use global value if monsterstyle option not set
   \tl_if_empty:NT \l_monster_style_tl
   { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
+
+  \tl_set:Nn \l_monster_name_tl {#2}
 
   \begin{minipage}[t]{\columnwidth}
     \AIFontStatBlockBody
@@ -168,7 +168,7 @@
   % Harvest and loot.
   % Only write if not empty harvest list.
   % Leave empty if making separate harvest/loot box later.
-  \tl_if_empty:NF \l_monster_harvest_tl {\AIMonsterHarvest[#1] {} }
+  \tl_if_empty:NF \l_monster_harvest_tl {\AIMonsterHarvest[#1] {\l_monster_name_tl} }
   \vspace{\baselineskip} % Add vertical space after the harvest/loot
 }
 
@@ -327,7 +327,7 @@
 % m2 is loot quantity (e.g. +1).
 % m3 is blood (e.g. Normal blood).
 
-\NewDocumentCommand {\AIMonsterHarvest} {O{}}
+\NewDocumentCommand {\AIMonsterHarvest} {O{} m}
 {
   \noindent
   \small
@@ -356,7 +356,7 @@
       %
       % Left Column
       \begin{minipage}[t]{0.67\columnwidth}
-        \textbf{\MakeUppercase{\scriptsize \l_monster_name_tl {}~-~Choose~{\l_monster_harvestchoose_tl}}}\\
+        \textbf{\MakeUppercase{\scriptsize #2 {}~-~Choose~{\l_monster_harvestchoose_tl}}}\\
         \begin{tcolorbox}[
           unbreakable,
           enhanced~jigsaw,

@@ -579,9 +579,8 @@ again.
 % can vary with font etc.)
 %
 % Add some padding in the option to help align the adversary boxes.
-\begin{AIMonster}
+\begin{AIMonster}{Void cult accolyte}
   \AIMonsterData [
-  name = Void cult accolyte,
   % An invisible box with 0 width and 1.5 cm height to make the title take up at least that
   % much height. Reuse for the other ones to get the same effective title height for all.
   titlepreamble = \rule{0pt}{1.5cm},
@@ -612,9 +611,8 @@ again.
  ]
 \end{AIMonster}
 \newpage % Actually new column
-\begin{AIMonster}
+\begin{AIMonster}{Void cult demagogue}
   \AIMonsterData [
-  name = Void cult demagogue,
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.5cm,
   titlefont = \AIfontMinster,
@@ -646,9 +644,8 @@ again.
  ]
 \end{AIMonster}
 
-\begin{AIMonster}[monsterstyle = katm]
+\begin{AIMonster}[monsterstyle = katm]{Void cult accolyte}
   \AIMonsterData [
-  name = Void cult accolyte,
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.0cm,
   type = Souls - imps,
@@ -691,9 +688,8 @@ set the style for all subsequent adversaries. Setting
 |monsterstyle| explicitly overrides the global value.
 \newpage
 
-\begin{AIMonster}[monsterstyle = katm]
+\begin{AIMonster}[monsterstyle = katm]{Void cult demagogue}
   \AIMonsterData [
-  name = Void cult demagogue,
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.5cm,
   titlefont = \AIfontMinster,
@@ -724,7 +720,6 @@ set the style for all subsequent adversaries. Setting
   ]
   % Make separate harvest/loot boxes for both as a test.
   \AIMonsterHarvest [
-  name = Void cult accolyte,
   harvest = {
     \AIapotecharysymbol > Unlight tobacco > 1D6/\AIspsymbol;
     \AIsecularsymbol > Erthian ingots > 1D6/\AIspsymbol
@@ -732,10 +727,9 @@ set the style for all subsequent adversaries. Setting
   harvestchoose = 1,
   lootqty = -4,
   lootblood = Soiled blood
-  ] {}
+  ] {Void cult accolyte}
   %
   \AIMonsterHarvest [
-  name = Void cult demagogue,
   harvestgap =0.5cm,
   harvest = {
     \AIapotecharysymbol >\AITier{3} Elixir > 1/\AIspsymbol;
@@ -745,7 +739,7 @@ set the style for all subsequent adversaries. Setting
   harvestchoose = 2,
   lootqty = -4,
   lootblood = Normal blood
-  ] {}
+  ] {Void cult demagogue}
 \end{AIMonster}
 \vfill
 \subsection{Separate harvest/loot }
