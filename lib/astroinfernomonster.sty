@@ -36,10 +36,6 @@
   titlealign .tl_set:N  = \l_monster_titlealign_tl,
   titlealign .initial:n  = t,
   titlealign .value_required:n = true,
-  % Choose between katm, core. Will determine how troubles are rendered.
-  monsterstyle .tl_set:N = \l_monster_style_tl,
-  monsterstyle .initial:n  = {},
-  monsterstyle .value_required:n  = true,
   %
   type .tl_set:N  = \l_monster_type_tl,
   type .initial:n  = -~unknown~-,
@@ -106,8 +102,22 @@
   lootblood .value_required:n  = true  
 }
 
-\NewDocumentEnvironment{AIMonster} {}
+\keys_define:nn { astroinferno / monster / general }
 {
+  % Choose between katm, core. Will determine how troubles are rendered.
+  monsterstyle .choices:nn = { {}, core, katm }
+  { \tl_set:Nn \l_monster_style_tl {#1} },
+  monsterstyle .initial:n = {},
+}
+
+\NewDocumentEnvironment{AIMonster} { O{} }
+{
+  \keys_set:nn { astroinferno / monster / general } {#1}
+
+  % Use global value if monsterstyle option not set
+  \tl_if_empty:NT \l_monster_style_tl
+  { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
+
   \begin{minipage}[t]{\columnwidth}
     \AIFontStatBlockBody
 }
@@ -121,10 +131,6 @@
 \NewDocumentCommand{\AIMonsterData} {O{}}
 {
   \keys_set:nn { astroinferno / monster / monsterdata } {#1}
-
-  % Use global value if monsterstyle option not set
-  \tl_if_empty:NT \l_monster_style_tl
-  { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
   
   % Print name
   {
@@ -335,7 +341,7 @@
   % Use global value if monsterstyle option not set
   \tl_if_empty:NT \l_monster_style_tl
   { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
-  
+
   \tl_if_eq:VnTF {\l_monster_style_tl} {katm}
   {
     % ===- Key and the Machine style -===

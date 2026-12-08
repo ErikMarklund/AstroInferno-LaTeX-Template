@@ -582,6 +582,8 @@ again.
 \begin{AIMonster}
   \AIMonsterData [
   name = Void cult accolyte,
+  % An invisible box with 0 width and 1.5 cm height to make the title take up at least that
+  % much height. Reuse for the other ones to get the same effective title height for all.
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.0cm,
   type = Souls - imps,
@@ -644,21 +646,11 @@ again.
  ]
 \end{AIMonster}
 
-\newcommand{\premonster}{4cm}
-%\begin{minipage}[t][\premonster][t]{\columnwidth}
-%  By passing the option |monsterstyle = katm| you get Key and the Machine style
-%  adversaries instead.
-%  Default monster style is |core|, for core rulebook look. Other styles may come
-%  in the future.
-%  See |example.tex| for code examples.
-%\end{minipage}
-
-\begin{AIMonster}
+\begin{AIMonster}[monsterstyle = katm]
   \AIMonsterData [
   name = Void cult accolyte,
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.0cm,
-  monsterstyle = katm,
   type = Souls - imps,
   class = Minions,
   being = Ashen souls,
@@ -695,27 +687,17 @@ Void cult accolyte on the previous page. If |weakness| is omitted or
 empty, no weakness section is rendered for any style.
 
 To set the monster style globally, use |\AIMonsterStyle{}|, which will
-set the style for all subsequent calls to |\AIMonsterData|. Setting
+set the style for all subsequent adversaries. Setting
 |monsterstyle| explicitly overrides the global value.
 \newpage
 
-%\begin{minipage}[t][\premonster][t]{\columnwidth}
-  % A bit awkward, but to make the top alignment correct I put in a
-  % strut with the height of a capital X. An empty minipage or a
-  % vspace won't do.
-%  \newlength{\letterheight}
-%  \settoheight{\letterheight}{X}
-%  \rule{0cm}{\the\letterheight}\\
-%\end{minipage}
-
-\begin{AIMonster}
+\begin{AIMonster}[monsterstyle = katm]
   \AIMonsterData [
   name = Void cult demagogue,
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.5cm,
   titlefont = \AIfontMinster,
   titlestyle = \fontsize{40}{46},
-  monsterstyle = katm,
   type = Void priests - Obliviation deacons,
   class = Champions,
   being = Greater souls,
@@ -743,7 +725,6 @@ set the style for all subsequent calls to |\AIMonsterData|. Setting
   % Make separate harvest/loot boxes for both as a test.
   \AIMonsterHarvest [
   name = Void cult accolyte,
-  monsterstyle = katm,
   harvest = {
     \AIapotecharysymbol > Unlight tobacco > 1D6/\AIspsymbol;
     \AIsecularsymbol > Erthian ingots > 1D6/\AIspsymbol
@@ -755,7 +736,6 @@ set the style for all subsequent calls to |\AIMonsterData|. Setting
   %
   \AIMonsterHarvest [
   name = Void cult demagogue,
-  monsterstyle = katm,
   harvestgap =0.5cm,
   harvest = {
     \AIapotecharysymbol >\AITier{3} Elixir > 1/\AIspsymbol;

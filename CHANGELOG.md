@@ -19,6 +19,8 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
   separate optional argument (\begin{AIWeapon}[...][katm]{name}), but
   the style is now set via a key in the forst optional argument:
   \begin{AIWeapon}[..., weaponstyle=katm]{name}.
+* Adversaries get their style through a key provided to AIMonster, not
+  AIMonsterData like before (similar to AIWeapon above).
 
 ## [1.1.6] - 2026-12-07
 
