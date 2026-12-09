@@ -132,6 +132,39 @@
 {
   \keys_set:nn { astroinferno / monster / monsterdata } {#1}
   
+  \AIMonsterStats
+  \AIMonsterTroubles %{\l_monster_troubles_tl}{\l_monster_end_troubles_tl}{\l_monster_weakness_tl}
+  \AIMonsterDescription
+  \AIMonsterHarvest{\l_monster_name_tl}
+
+  \vspace{\baselineskip} % Add vertical space after the harvest/loot
+}
+
+% Render traits. Should only be used internally.
+\NewDocumentCommand{\__AIMonsterTraits}{o}
+{
+  % We enclose in a group to not let changes from \keys_set leak out.
+  \group_begin:
+  % If something has been provided, use those values and override everything else with defaults.
+  \IfNoValueF {#1}
+  { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
+
+  \tl_if_eq:VnT {\l_monster_style_tl} {katm}
+  {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_traits_tl}}}\hfill\null\\[0.8em]}
+
+  \group_end:
+}
+
+% Render name and stats
+% Use optional arguments to pass keys. If not set, trust that keys have already been parsed.
+\NewDocumentCommand{\AIMonsterStats}{o}
+{
+  % We enclose in a group to not let changes from \keys_set leak out.
+  \group_begin:
+  % If something has been provided, use those values and override everything else with defaults.
+  \IfNoValueF {#1}
+  { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
+
   % Print name
   {
     \l_monster_titlefont_tl \l_monster_titlestyle_tl \selectfont
@@ -156,20 +189,29 @@
   \hfill\null\\[0.6em]
   \tl_if_eq:VnF {\l_monster_quantity_tl} {}
   {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_quantity_tl}}}\hfill\null\\[0.3em]}
+
   % katm does traits before troubles
   \tl_if_eq:VnT {\l_monster_style_tl} {katm}
-  {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_traits_tl}}}\hfill\null\\[0.8em]}
-  % Troubles
-  \AIMonsterTroubles{\l_monster_troubles_tl}{\l_monster_end_troubles_tl}{\l_monster_weakness_tl}
+  { \__AIMonsterTraits }
+
+ \group_end:
+}
+
+\NewDocumentCommand{\AIMonsterDescription}{o}
+{
+  % We enclose in a group to not let changes from \keys_set leak out.
+  \group_begin:
+  % If something has been provided, use those values and override everything else with defaults.
+  \IfNoValueF {#1}
+  { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
+
   % core does traits here instead
   \tl_if_eq:VnF {\l_monster_style_tl} {katm}
   {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_traits_tl}}}\hfill\null\\[0.4em]}
+
   {\small{\l_monster_description_tl}\\[1em]}
-  % Harvest and loot.
-  % Only write if not empty harvest list.
-  % Leave empty if making separate harvest/loot box later.
-  \tl_if_empty:NF \l_monster_harvest_tl {\AIMonsterHarvest[#1] {\l_monster_name_tl} }
-  \vspace{\baselineskip} % Add vertical space after the harvest/loot
+
+  \group_end:
 }
 
 % Used by the internal (end)trouble rendering functions.
@@ -178,7 +220,7 @@
 \tl_new:N \l__trouble_mechanics_tl
 
 % Render (end)troubles core rulebook style
-\NewDocumentCommand{\__core_troubles}{ m m m }
+\NewDocumentCommand{\__core_troubles}{}
 {
     % Here, we make two minipages that side by side,
     % but each wider than half a column, separated by
@@ -193,7 +235,7 @@
   \begin{minipage}[t]{0.7\columnwidth}
     {\latoblack \textls[200]{\scriptsize TROUBLES}}\\
     \it
-    \AINestedUnroll{#1} {
+    \AINestedUnroll{\l_monster_troubles_tl} {
       \AIUnrolled{\l__trouble_mechanics_tl}{2}
       \AIUnrolledE{1}  % Action
       \tl_if_empty:NF \l__trouble_mechanics_tl {:~\l__trouble_mechanics_tl}\\
@@ -206,13 +248,12 @@
     \raggedleft
     {\latoblack \textls[200]{\scriptsize END~TROUBLE}}\\
     \it
-    \AINestedUnroll{#2} {
+    \AINestedUnroll{\l_monster_end_troubles_tl} {
       \AIUnrolled{\l__trouble_mechanics_tl}{2}
       \AIUnrolledE{1}  % Action
       \tl_if_empty:NF \l__trouble_mechanics_tl {:~\l__trouble_mechanics_tl}\\
     }
   \end{minipage}\\
-
 
   \tl_if_eq:VnF {\l_monster_weakness_tl} {}
   {
@@ -220,7 +261,7 @@
     \begin{minipage}[]{\columnwidth}
       {\latoblack \textls[200]{\scriptsize WEAKNESS}}\\
       \it
-      \AINestedUnroll{#3} {
+      \AINestedUnroll{\l_monster_weakness_tl} {
         \AIUnrolled{\l__trouble_mechanics_tl}{2}
         \textbf{\AIUnrolledE{1}}  % Action
         \tl_if_empty:NF \l__trouble_mechanics_tl {\textbf{:}~\l__trouble_mechanics_tl}\\
@@ -232,13 +273,13 @@
 }
 
 % Render (end)troubles Key and the Machine style
-\NewDocumentCommand{\__katm_troubles}{ m m m }
+\NewDocumentCommand{\__katm_troubles}{}
 {
   % Troubles
   \begin{AIKATMbox}{Trouble}
     \small
     \begin{itemize}
-      \AINestedUnroll{#1} {
+      \AINestedUnroll{\l_monster_troubles_tl} {
         \AIUnrolled{\l__trouble_description_tl}{2}
         \AIUnrolled{\l__trouble_mechanics_tl}{3}
       \item {\bfseries \AIUnrolledE{1}}  % Action
@@ -256,7 +297,7 @@
   \begin{AIKATMbox}{End~Trouble}
     \small
     \begin{itemize}
-      \AINestedUnroll{#2} {
+      \AINestedUnroll{\l_monster_end_troubles_tl} {
         \AIUnrolled{\l__trouble_narrative_tl}{2}
         \AIUnrolled{\l__trouble_description_tl}{3}
         \AIUnrolled{\l__trouble_mechanics_tl}{4}
@@ -283,7 +324,7 @@
       \color{AIkatmboxteal}
       \small
       \begin{itemize}
-        \AINestedUnroll{#3} {
+        \AINestedUnroll{\l_monster_weakness_tl} {
           \AIUnrolled{\l__trouble_mechanics_tl}{2}
         \item {\bfseries \AIUnrolledE{1}}  % Action
           \tl_if_empty:NF \l__trouble_mechanics_tl {\textbf{:}~{\color{AIwhite} \l__trouble_mechanics_tl}}
@@ -295,14 +336,20 @@
 }
 
 
-\NewDocumentCommand {\AIMonsterTroubles} {m m m}
+\NewDocumentCommand {\AIMonsterTroubles} {o}
 {
-  \noindent 
+  % We enclose in a group to not let changes from \keys_set leak out.
+  \group_begin:
+  % If something has been provided, use those values and override everything else with defaults.
+  \IfNoValueF {#1}
+  { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
+
+  \noindent
   \tl_if_eq:VnTF \l_monster_style_tl {katm}
-  % Do Key and the Machine style
-  { \__katm_troubles{#1}{#2}{#3} }
-  % Fallback on core rulebook style
-  { \__core_troubles{#1}{#2}{#3} }
+  { \__katm_troubles } % Do Key and the Machine style
+  { \__core_troubles } % Fallback on core rulebook style
+
+  \group_end:
 }
 
 
@@ -327,98 +374,96 @@
 % m2 is loot quantity (e.g. +1).
 % m3 is blood (e.g. Normal blood).
 
-\NewDocumentCommand {\AIMonsterHarvest} {O{} m}
+\NewDocumentCommand {\AIMonsterHarvest} {o m}
 {
-  \noindent
-  \small
-  
-  % Use begingroup, in case we interfere with some variable that is
-  % used elsewhere in AIMonsterData.
-  % Especially calling \keys_set again could warrant this.
-  \begingroup
-  \keys_set:nn { astroinferno / monster / monsterdata } {#1}
-  
-  % Use global value if monsterstyle option not set
-  \tl_if_empty:NT \l_monster_style_tl
-  { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
+  % We enclose in a group to not let changes from \keys_set leak out.
+  \group_begin:
+  % If something has been provided, use those values and override everything else with defaults.
+  \IfNoValueF {#1}
+  { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
 
-  \tl_if_eq:VnTF {\l_monster_style_tl} {katm}
-  {
-    % ===- Key and the Machine style -===
-    %
-    % First add some vertical space. Default is a bit big for my taste, but it can be changed with the harvestgap option.
-    % Put letter X in a box, measure to create appropriate rule to push down baseline for minipage.
-    \hbox_set:Nn \l_tmpa_box { X } 
-    \dim_set:Nn \l__letterheight_dim { \box_ht:N \l_tmpa_box + \l_monster_harvestgap_tl }
-    \rule{0pt}{\l__letterheight_dim}
-    % Put harvest and loot in one minipage below the gap
-    \begin{minipage}[t]{\columnwidth} % ------------------\
+  \tl_if_empty:NF \l_monster_harvest_tl {
+    % Use global value if monsterstyle option not set
+    \tl_if_empty:NT \l_monster_style_tl
+    { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
+
+    \tl_if_eq:VnTF {\l_monster_style_tl} {katm}
+    {
+      % ===- Key and the Machine style -===
       %
-      % Left Column
-      \begin{minipage}[t]{0.67\columnwidth}
-        \textbf{\MakeUppercase{\scriptsize #2 {}~-~Choose~{\l_monster_harvestchoose_tl}}}\\
-        \begin{tcolorbox}[
-          unbreakable,
-          enhanced~jigsaw,
-          parbox       = false,
-          sharp~corners,
-          toptitle     = 0pt,
-          bottomtitle = 0pt,
-          titlerule      = 0pt,
-          boxrule      = 0.5pt, 
-          beforeafter~skip  = 0.15cm,
-          left          = 3.5pt,
-          right        = 3.5pt,
-          top          = 2.5pt,
-          bottom       = 2.5pt,
-          opacityfill = 0.0,
-          opacitytext = 1.0,
-          opacityframe = 1.0,
-          colupper = AIcolourMode,
-          colframe = AIcolourMode
-          ]
-          {
-            \scriptsize
-            \AINestedUnroll{\l_monster_harvest_tl} {
-              \makebox[0.5cm][l]{\AIUnrolledE{1}}  % Symbol
-              \textbf{\AIUnrolledE{2}}  % Item
-              \hfill {\tiny \AIUnrolledE{3}}\\  % Quantity
+      % First add some vertical space. Default is a bit big for my taste, but it can be changed with the harvestgap option.
+      % Put letter X in a box, measure to create appropriate rule to push down baseline for minipage.
+      \hbox_set:Nn \l_tmpa_box { X }
+      \dim_set:Nn \l__letterheight_dim { \box_ht:N \l_tmpa_box + \l_monster_harvestgap_tl }
+      \rule{0pt}{\l__letterheight_dim}
+      % Put harvest and loot in one minipage below the gap
+      \begin{minipage}[t]{\columnwidth} % ------------------\
+        %
+        % Left Column
+        \begin{minipage}[t]{0.67\columnwidth}
+          \textbf{\MakeUppercase{\scriptsize #2 {}~-~Choose~{\l_monster_harvestchoose_tl}}}\\
+          \begin{tcolorbox}[
+            unbreakable,
+            enhanced~jigsaw,
+            parbox       = false,
+            sharp~corners,
+            toptitle     = 0pt,
+            bottomtitle = 0pt,
+            titlerule      = 0pt,
+            boxrule      = 0.5pt,
+            beforeafter~skip  = 0.15cm,
+            left          = 3.5pt,
+            right        = 3.5pt,
+            top          = 2.5pt,
+            bottom       = 2.5pt,
+            opacityfill = 0.0,
+            opacitytext = 1.0,
+            opacityframe = 1.0,
+            colupper = AIcolourMode,
+            colframe = AIcolourMode
+            ]
+            {
+              \scriptsize
+              \AINestedUnroll{\l_monster_harvest_tl} {
+                \makebox[0.5cm][l]{\AIUnrolledE{1}}  % Symbol
+                \textbf{\AIUnrolledE{2}}  % Item
+                \hfill {\tiny \AIUnrolledE{3}}\\  % Quantity
+              }
             }
+          \end{tcolorbox}
+        \end{minipage}
+        %
+        \hfill
+        %
+        % Right Column
+        \begin{minipage}[t]{0.29\columnwidth}
+          \__render_looting{\l_monster_lootqty_tl}{\l_monster_lootblood_tl}
+        \end{minipage}
+      \end{minipage} % --------------------------------/
+    }
+    { % ===- Core Rulebook style -===
+      %
+      \begin{minipage}[t]{\columnwidth} % ------------------\
+        % Left Column
+        \begin{minipage}[t]{0.60\textwidth}
+          \raggedright
+          \textbf{Harvesting}~{\scriptsize(Choose~{\l_monster_harvestchoose_tl})}\\
+          \AINestedUnroll{\l_monster_harvest_tl} {
+            \makebox[0.5cm][l]{\AIUnrolledE{1}}  % Symbol
+            \textbf{\AIUnrolledE{2}}  % Item
+            \hfill {\AIUnrolledE{3}}\\  % Quantity
           }
-        \end{tcolorbox}
-      \end{minipage}
-      %
-      \hfill
-      %
-      % Right Column
-      \begin{minipage}[t]{0.29\columnwidth}
-        \__render_looting{\l_monster_lootqty_tl}{\l_monster_lootblood_tl}
-      \end{minipage}
-    \end{minipage} % --------------------------------/
+        \end{minipage}
+        %
+        \hfill
+        %
+        % Right Column
+        \begin{minipage}[t]{0.38\columnwidth}
+          \raggedleft
+          \__render_looting{\l_monster_lootqty_tl}{\l_monster_lootblood_tl}
+        \end{minipage}
+      \end{minipage} % --------------------------------/
+    }
   }
-  { % ===- Core Rulebook style -===
-    %
-    \begin{minipage}[t]{\columnwidth} % ------------------\
-      % Left Column
-      \begin{minipage}[t]{0.60\textwidth}
-        \raggedright
-        \textbf{Harvesting}~{\scriptsize(Choose~{\l_monster_harvestchoose_tl})}\\
-        \AINestedUnroll{\l_monster_harvest_tl} {
-          \makebox[0.5cm][l]{\AIUnrolledE{1}}  % Symbol
-          \textbf{\AIUnrolledE{2}}  % Item
-          \hfill {\AIUnrolledE{3}}\\  % Quantity
-        }
-      \end{minipage}
-      %
-      \hfill
-      %
-      % Right Column
-      \begin{minipage}[t]{0.38\columnwidth}
-        \raggedleft
-        \__render_looting{\l_monster_lootqty_tl}{\l_monster_lootblood_tl}
-      \end{minipage}
-    \end{minipage} % --------------------------------/
-  }
-
-  \endgroup
+  \group_end:
 }

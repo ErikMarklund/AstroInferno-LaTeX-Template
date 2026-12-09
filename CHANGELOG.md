@@ -14,6 +14,11 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 ### Added
 
 * \AIWeaponStyle{style} changes weapon style globally.
+* The different parts of \AIMonsterData can be rendered separately
+  with the new commands \AIMonsterStats, \AIMonsterDescription, and
+  with the old commands \AIMonsterTroubles and \AIMonsterHarvest,
+  which both have got slightly different call signatures. This allows
+  AIMonsters to be split and extra bits inserted between the standard parts.
 
 ### Changed
 

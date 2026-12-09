@@ -176,15 +176,17 @@
 \item Setting |stack| to some value will override some other
   explicitly set keys. Make the implementation respect the order keys
   are entered.
-\item Modularise AIMonster(Data) so that the different components can
-  be rendered individually. CAVAE LUNAE III in KATM (p. 34) would probabaly
-  require this, and other elaborate adversaries might too.
-  
+
 \item \onice{ Make option to automatically exclude personal-use fonts.\\
   {\color{red} A bit tricky with all different font licences.}}
 \item \onice{ Simple column-balancing feature.\\
   {\color{red} Not simple. Forget it (for now at least)}}
 
+\item[x] \so{Modularise AIMonster(Data) so that the different components can
+    be rendered individually. CAVAE LUNAE III in KATM (p. 34) would probabaly
+    require this, and other elaborate adversaries might too.}\\
+  \fixnote{New commands |AIMonsterStats|, |AIMonsterDescription|.
+    |AIMonsterTroubles| and |AIMonsterHarvest| have new call signatures.}
 \item[x] \so{|AIMonster| should have name as a mandatory argument.
     Offloads |name| from |AIMonsterData| and future modularisation.}\\
   \fixnote{Also, |AIMonsterHarvest| takes name as mandatory argument (needed for katm style)}
