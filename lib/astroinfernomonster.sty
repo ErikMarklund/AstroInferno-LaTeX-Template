@@ -135,7 +135,7 @@
   \AIMonsterStats
   \AIMonsterTroubles %{\l_monster_troubles_tl}{\l_monster_end_troubles_tl}{\l_monster_weakness_tl}
   \AIMonsterDescription
-  \AIMonsterHarvest{}
+  \AIMonsterHarvest
 
   \vspace{\baselineskip} % Add vertical space after the harvest/loot
 }
@@ -365,10 +365,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %       AIMonsterHarvest
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%       Mandatory argument holds monster name. If not set, \l_monster_name_tl will be used,
+%       Second optional argument holds monster name. If not set, \l_monster_name_tl will be used,
 %       which might be wrong if several harvest boxes are rendered together.
 
-\NewDocumentCommand {\AIMonsterHarvest} {o m}
+\NewDocumentCommand {\AIMonsterHarvest} {o o}
 {
   \begin{__AIMonsterEnclosure}[#1]
 
@@ -391,7 +391,7 @@
           %
           % Left Column
           \begin{minipage}[t]{0.67\columnwidth}
-            \tl_if_blank:nTF {#2}
+            \IfNoValueTF {#2} % Use name if provided, otherwise \l_monster_name_tl
             { \tl_set:Nn \l_tmpa_tl {\l_monster_name_tl} }
             { \tl_set:Nn \l_tmpa_tl {#2} }
             \textbf{\MakeUppercase{\scriptsize \l_tmpa_tl {}~-~Choose~{\l_monster_harvestchoose_tl}}}\\
