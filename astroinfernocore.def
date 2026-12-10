@@ -4,12 +4,12 @@
 % AIversion and AIreleasedate are automatically updated by bump-version. Do not touch!
 \NewDocumentCommand\AIversion{}
 {
-  v1.1.6 % VERSION_TAG
+  v1.1.7 % VERSION_TAG
 }
 
 \NewDocumentCommand\AIreleasedate{}
 {
-  2026/12/07 % DATE_TAG
+  2026/12/10 % DATE_TAG
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

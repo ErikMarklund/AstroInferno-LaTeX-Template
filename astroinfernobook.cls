@@ -1,5 +1,5 @@
 \RequirePackage {expl3}
-\ProvidesExplClass {astroinfernobook} {2026/12/07} {v1.1.6} { Template For Astro Inferno material }
+\ProvidesExplClass {astroinfernobook} {2026/12/10} {v1.1.7} { Template For Astro Inferno material }
 
 \bool_new:N \c__AI_isclass_bool
 \bool_set_true:N \c__AI_isclass_bool
