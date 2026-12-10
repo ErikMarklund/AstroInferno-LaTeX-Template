@@ -13,6 +13,12 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 
 ### Added
 
+### Changed
+
+## [1.1.7] - 2026-12-10
+
+### Added
+
 * \AIWeaponStyle{style} changes weapon style globally.
 * The different parts of \AIMonsterData can be rendered separately
   with the new commands \AIMonsterStats, \AIMonsterDescription, and
@@ -32,6 +38,9 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
   to be a key provided to AIMonsterData.
 * AIMonsterHarvest now also takes the name as a mandatory argument
   (consequence of the name key being removed from AIMonsterData).
+* AITable[stack] now honours subsequent keys that it would otherwise change.
+* Bugfix: AITable[stack=top] would unset instead of set fatfirst.
+* Various fixes.
 
 ## [1.1.6] - 2026-12-07
 
