@@ -164,7 +164,7 @@ via Wikimedia Commons.
 \part{Layout}
 \chapter{Fiat Tenebrae}
 \section{Dark and Light}
-The Astro Inferno rule book switches between light and dark pages, and
+The Astro Inferno Core Rulebook switches between light and dark pages, and
 this template can do this too!
 \subsection{Switching Mode}
 Use |\AIMakeDark| and |\AIMakeLight| to
@@ -350,8 +350,10 @@ A decision was made to make a simpler box style that can be extended in the futu
 
 \vspace{0.3cm}
 \begin{AIKATMbox}{AIKATMbox}
-  This is an |AIKATMbox|, which resembles the Key-and-the-Machine style.
-  It takes the title as one mandatory argument (which can be empty), and optional tcolorbox options just like the other boxees.
+  This is an |AIKATMbox|, which resembles The Key-and-the-Machine style.
+  It takes the title as one mandatory argument (which can be empty), and optional tcolorbox options just like the other boxes.
+
+  Its transparency and colour should match that of The Key and the Machine.
 \end{AIKATMbox}
 
 \vspace{0.3cm}
@@ -673,13 +675,13 @@ again.
 
 \section{Monster style}
 With the option |monsterstyle = katm| you get The-Key-and-the-Machine--style
-adversaries instead of the core rulebook style.
-Default monster style is |core|, for core rulebook look. Other styles may come
+adversaries instead of the Core-Rulebook style.
+Default monster style is |core|, for Core-Rulebook look. Other styles may come
 in the future.
 See |example.tex| for code examples.
 
-We now also allow a weakness section for core rulebook style
-adversaries, even though those are not seen in the core rulebook. See
+We now also allow a weakness section for Core-Rulebook style
+adversaries, even though those are not seen in the Core Rulebook. See
 Void cult accolyte on the previous page. If |weakness| is omitted or
 empty, no weakness section is rendered for any style.
 
@@ -749,11 +751,10 @@ We demonstrate that here on this page.
 To do that, simply omit the |harvest| option for |\AIMonsterData|, then
 call |\AIMonsterHarvest| and pass |name| and all the
 harvest and loot related options there. This actually also works for
-core rulebook style, although that is not seen in the acutal core
-rulebook. Note however that the core rulebook style does not print out the
+|core| style, although that is not seen in the acutal Core
+Rulebook. Note however that the |core| style does not print out the
 adversary name, so either do that manually or use |katm| harvest/loot
-also with core-rulebook style adversaries.
-
+also with |core|-style adversaries.
 
 \AINextChapterBefore[3cm]{}
 \AINextChapterAfter[1.5cm][1cm]{
@@ -917,7 +918,7 @@ See |example.tex| source code.
 \vspace{0.25cm}
 \end{strip}
 We can also do Key-and-the-Machine-style weapons with the
-optional argument |weaponstyle=katm| (|core| is default, gives Core Rulebook style):
+optional argument |weaponstyle=katm| (|core| is default, gives Core-Rulebook style):
 |\AIWeapon*[weaponstyle=katm]{name}|.
 The weapon style can be set globally with |\AIWeaponStyle{}|, similar as for adversaries.
 KATM-style |\AIWeaponData| has two additional keys |caption| and |captionstyle|
@@ -1243,15 +1244,15 @@ one can set the frame colour for |AIboxstyleFrame|
 \endgroup
 See |lib/astroinfernoboxstyles.sty| for available keys.
 
-\subsection{\ttfamily \bfseries LED}
+\subsection{\ttfamily \bfseries LED or Dead}
 The Red Gods demanded it.
-\begin{AIComment}[AIboxstyleLED] {LED or Dead}
+\begin{AIComment}[AIboxstyleLED] {AIboxstyleLED}
   >\$ sudo kill all humans
 \end{AIComment}
 
 \subsection{KATM}
-\begin{AIComment}[AIboxstyleKATM] {Key and the Machine}
-  Also available as box style.
+\begin{AIComment}[AIboxstyleKATM] {The Key and the Machine}
+  Also available as box style |AIboxstyleKATM|. A proper |AIKATMbox| is usually a better choice.
 \end{AIComment}
 
 \AIMakeElementImagepage[
