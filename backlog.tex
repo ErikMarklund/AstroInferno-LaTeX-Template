@@ -173,15 +173,16 @@
 
 \subsection{Functionality}
 \begin{itemize}
-\item Setting |stack| to some value will override some other
-  explicitly set keys. Make the implementation respect the order keys
-  are entered.
 
 \item \onice{ Make option to automatically exclude personal-use fonts.\\
   {\color{red} A bit tricky with all different font licences.}}
 \item \onice{ Simple column-balancing feature.\\
   {\color{red} Not simple. Forget it (for now at least)}}
 
+\item[x] \so{Setting |stack| to some value will override some other
+    explicitly set keys. Make the implementation respect the order keys
+    are entered.}\\
+  \fixnote{Other keys modified by |stack| are now acknowledged if provided after |stack|}
 \item[x] \so{Modularise AIMonster(Data) so that the different components can
     be rendered individually. CAVAE LUNAE III in KATM (p. 34) would probabaly
     require this, and other elaborate adversaries might too.}\\

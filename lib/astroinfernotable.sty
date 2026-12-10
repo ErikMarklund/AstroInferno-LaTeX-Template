@@ -13,8 +13,9 @@
     \gdef\currentrowstyle{#1}#1\ignorespaces
   }
 
-% Used for the stack key below.
-\int_new:N \l__AI_table_stack_int
+\bool_new:N \l__AI_table_beforespace_bool
+\bool_new:N \l__AI_table_afterspace_bool
+\bool_new:N \l__AI_table_fatfirst_bool
 
 % Table options
 \keys_define:nn { astroinferno / table }
@@ -37,8 +38,28 @@
     fatfirst .default:n             = true,
     fatfirst .initial:n             = true,
     % stack sets beforespace, afterspace, fatfirst to suit stacked tables.
-    stack .choices:nn = {none, single, top, middle, bottom}
-    { \int_set:NV \l__AI_table_stack_int {\l_keys_choice_int} },
+    stack .choice:,
+    stack / none .code:n = {},
+    stack / single .code:n = {
+        \bool_set_true:N \l__AI_table_beforespace_bool
+        \bool_set_true:N \l__AI_table_afterspace_bool
+        \bool_set_true:N \l__AI_table_fatfirst_bool
+      },
+    stack / top .code:n = {
+        \bool_set_true:N  \l__AI_table_beforespace_bool
+        \bool_set_false:N \l__AI_table_afterspace_bool
+        \bool_set_true:N \l__AI_table_fatfirst_bool
+      },
+    stack / middle .code:n = {
+        \bool_set_false:N \l__AI_table_beforespace_bool
+        \bool_set_false:N \l__AI_table_afterspace_bool
+        \bool_set_false:N \l__AI_table_fatfirst_bool
+      },
+    stack / bottom .code:n = {
+        \bool_set_false:N \l__AI_table_beforespace_bool
+        \bool_set_true:N  \l__AI_table_afterspace_bool
+        \bool_set_false:N \l__AI_table_fatfirst_bool
+      },
     stack .initial:n                = none,
     oddevenswap .bool_set:N   = \l__AI_table_oddevenswap_bool,
     oddevenswap .default:n   = true,
@@ -56,30 +77,6 @@
   \dim_set:Nn \l__AI_table_width_dim { \linewidth }
   \tl_if_novalue:nF {#1}
     { \keys_set:nn { astroinferno / table } {#1} }
-
-  \int_case:nn {\l__AI_table_stack_int} {
-    {1} {} % none. Do nothing
-    {2} { % single
-      \bool_set_true:N \l__AI_table_beforespace_bool
-      \bool_set_true:N \l__AI_table_afterspace_bool
-      \bool_set_true:N \l__AI_table_fatfirst_bool
-    }
-    {3} { % top
-      \bool_set_true:N \l__AI_table_beforespace_bool
-      \bool_set_false:N \l__AI_table_afterspace_bool
-      \bool_set_false:N \l__AI_table_fatfirst_bool
-    }
-    {4} { % middle
-      \bool_set_false:N \l__AI_table_beforespace_bool
-      \bool_set_false:N \l__AI_table_afterspace_bool
-      \bool_set_false:N \l__AI_table_fatfirst_bool
-    }
-    {5} { % bottom
-      \bool_set_false:N \l__AI_table_beforespace_bool
-      \bool_set_true:N \l__AI_table_afterspace_bool
-      \bool_set_false:N \l__AI_table_fatfirst_bool
-    }
-  }
 
   % Swap row colours
   \bool_if:NT \l__AI_table_oddevenswap_bool {
