@@ -547,29 +547,29 @@ again.
 
 \AIMakeElementImagepage[image=img/37-Phenex_seal.png]{\AIMakeLight}{\AIMakeDark}
 
-\AINextChapterBefore[3cm]{}
-\AINextChapterAfter[2.5cm]{
-  \normalfont
-  \flushleft
-  The |AIMonster| environment is used to typeset monster and NPC stat blocks.
-  Inside, |{\textbackslash}AIMonsterData| is used to render the monster data, and allows control over
-  title style. Here, we change the title font for our Void cult demagogue to 'Minster'.\\[\baselineskip]
-  % This isn't entirely normal text, so can't make a new paragraph in the proper sense.
-  Because different fonts occupy different vertical space,
-  |AIMonster| blocks with different title fonts might align poorly when
-  put side by side. Here, we solve that by inserting an invisible strut
-  (a zero-width (or -height) |{\textbackslash}rule| that occupy a desired height (or width) )
-  into each title, which makes \LaTeX{} render the title lines to equal height.
-  The effective height can also be manipulated by passing the option |titleheight| with a suitable
-  value to |AIMonster|, which effectively changes the padding between the title and the next line.
-}
+\AINextChapterBefore[2.5cm]{}
+\AINextChapterAfter[2cm]{}
 
 \AIMakeDark % Just to reset colours.
 \chapter{Adversaries}
 % Restore margin
 \AIFancyMarginsColour{AIdeepred}
 \AIFancyMarginsTextColour{AIwhite}
-%{\color{AIdeepred}\rule{\columnwidth}{1pt}}
+\switchonecolumn
+The |AIMonster| environment is used to typeset monster and NPC stat blocks.
+Inside, |\AIMonsterData| is used to render the monster data, and allows control over
+title style. Here, we change the title font for our Void cult demagogue to 'Minster'.
+
+Because different fonts occupy different vertical space,
+|AIMonster| blocks with different title fonts might align poorly when
+put side by side. Here, we solve that by inserting an invisible strut
+(a zero-width (or -height) |{\textbackslash}rule| that occupy a desired height (or width) )
+into each title, which makes \LaTeX{} render the title lines to equal height.
+The effective height can also be manipulated by passing the option |titleheight| with a suitable
+value to |AIMonster|, which effectively changes the padding between the title and the next line.
+\vspace{1cm} % Make a gap before twocolumn returns.
+\switchtwocolumn
+
 % Monster stat block
 %
 % If several AIMonster occupies a page, it could be nice to make them
@@ -645,6 +645,25 @@ again.
   lootblood = Normal blood
  ]
 \end{AIMonster}
+\newpage
+\switchonecolumn
+\section{Monster style}
+With the option |monsterstyle = katm| you get The-Key-and-the-Machine--style
+adversaries instead of the Core-Rulebook style.
+Default monster style is |core|, for Core-Rulebook look. Other styles may come
+in the future.
+See |example.tex| for code examples.
+
+We now also allow a weakness section for Core-Rulebook style
+adversaries, even though those are not seen in the Core Rulebook. See
+Void cult accolyte on the previous page. If |weakness| is omitted or
+empty, no weakness section is rendered for any style.
+
+To set the monster style globally, use |\AIMonsterStyle{}|, which will
+set the style for all subsequent adversaries. Setting
+|monsterstyle| explicitly overrides the global value.
+\vspace{0.5cm} % Make a gap before twocolumn returns.
+\switchtwocolumn
 
 \begin{AIMonster}[monsterstyle = katm]{Void cult accolyte}
   \AIMonsterData [
@@ -673,21 +692,17 @@ again.
   ]
 \end{AIMonster}
 
-\section{Monster style}
-With the option |monsterstyle = katm| you get The-Key-and-the-Machine--style
-adversaries instead of the Core-Rulebook style.
-Default monster style is |core|, for Core-Rulebook look. Other styles may come
-in the future.
-See |example.tex| for code examples.
-
-We now also allow a weakness section for Core-Rulebook style
-adversaries, even though those are not seen in the Core Rulebook. See
-Void cult accolyte on the previous page. If |weakness| is omitted or
-empty, no weakness section is rendered for any style.
-
-To set the monster style globally, use |\AIMonsterStyle{}|, which will
-set the style for all subsequent adversaries. Setting
-|monsterstyle| explicitly overrides the global value.
+\subsection{Separate harvest/loot }
+In The Key and the Machine, harvest/loot boxes are sometimes rendered
+separately and grouped when players face several types of adversaries.
+We demonstrate that here on this page.
+To do that, simply omit the |harvest| option for |\AIMonsterData|, then
+call |\AIMonsterHarvest| and pass |name| and all the
+harvest and loot related options there. This actually also works for
+|core| style, although that is not seen in the acutal Core
+Rulebook. Note however that the |core| style does not print out the
+adversary name, so either do that manually or use |katm| harvest/loot
+also with |core|-style adversaries.
 \newpage
 
 \begin{AIMonster}[monsterstyle = katm]{Void cult demagogue}
@@ -743,18 +758,6 @@ set the style for all subsequent adversaries. Setting
   lootblood = Normal blood
   ] [Void cult demagogue]
 \end{AIMonster}
-\vfill
-\subsection{Separate harvest/loot }
-In The Key and the Machine, harvest/loot boxes are sometimes rendered
-separately and grouped when players face several types of adversaries.
-We demonstrate that here on this page.
-To do that, simply omit the |harvest| option for |\AIMonsterData|, then
-call |\AIMonsterHarvest| and pass |name| and all the
-harvest and loot related options there. This actually also works for
-|core| style, although that is not seen in the acutal Core
-Rulebook. Note however that the |core| style does not print out the
-adversary name, so either do that manually or use |katm| harvest/loot
-also with |core|-style adversaries.
 
 \AINextChapterBefore[3cm]{}
 \AINextChapterAfter[1.5cm][1cm]{
