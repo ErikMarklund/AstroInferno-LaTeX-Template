@@ -135,3 +135,71 @@
     opacityframe = 1,
   }
 }
+
+% With decoration line
+\tcbset{
+  AIdecorlinecolour/.store~in = \AI@decorlinecolour,
+  AIdecorlinecolour           = AIkatmboxtext,
+  AIdecorlineinset/.store~in = \AI@decorlineinset,
+  AIdecorlineinset           = 5pt, % Distance to outer border
+  AIdecorw/.store~in = \AI@decorw,
+  AIdecorw = 0.3pt, % Decorline width
+
+  AIboxstyleDecorKATM/.style = {
+    % Start of lines is halfway between (closest) inner corner and middle.
+    % Draw as polygon (\fill) to make pointy
+    overlay = {
+      \pgfmathsetlengthmacro{\AI@bw}{\tcb@width} % box width
+      \pgfmathsetlengthmacro{\AI@bh}{\tcb@height} % box height
+      \pgfmathsetlengthmacro{\AI@decorhw}{0.5*\AI@decorw} % half line width
+      \pgfmathsetlengthmacro{\AI@miter}{0.4142*\AI@decorhw} % tan(22.5 deg)
+      \pgfmathsetlengthmacro{\AI@decorarc}{max(0pt, \kvtcb@arc - 0.4142*\AI@decorlineinset)}
+      % Top/bottom inner line distance from vertical center:
+      \pgfmathsetlengthmacro{\AI@yinner}{0.5*\AI@bh - \AI@decorlineinset}
+      % Vertical coordinate where the 45-deg chamfer meets the vertical line:
+      \pgfmathsetlengthmacro{\AI@sidetop}{max(0pt, \AI@yinner - \AI@decorarc)}
+      % Horizontal arm length along the top/bottom edge:
+      \pgfmathsetlengthmacro{\AI@horzlen}{max(0pt, 0.5*\AI@bw - \AI@decorlineinset - \AI@decorarc)}
+
+      % --- North-west corner ---
+      \fill[\AI@decorlinecolour]
+      ([xshift=\AI@decorlineinset, yshift=0.5*\AI@sidetop]frame.west)
+      -- ([xshift=\AI@decorlineinset - \AI@decorhw, yshift=\AI@sidetop + \AI@miter]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorarc - \AI@miter, yshift=\AI@yinner + \AI@decorhw]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorarc + 0.5*\AI@horzlen, yshift=\AI@yinner]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorarc + \AI@miter, yshift=\AI@yinner - \AI@decorhw]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorhw, yshift=\AI@sidetop - \AI@miter]frame.west)
+      -- cycle;
+
+      % --- South-west corner ---
+      \fill[\AI@decorlinecolour]
+      ([xshift=\AI@decorlineinset, yshift=-0.5*\AI@sidetop]frame.west)
+      -- ([xshift=\AI@decorlineinset - \AI@decorhw, yshift=-\AI@sidetop - \AI@miter]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorarc - \AI@miter, yshift=-\AI@yinner - \AI@decorhw]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorarc + 0.5*\AI@horzlen, yshift=-\AI@yinner]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorarc + \AI@miter, yshift=-\AI@yinner + \AI@decorhw]frame.west)
+      -- ([xshift=\AI@decorlineinset + \AI@decorhw, yshift=-\AI@sidetop + \AI@miter]frame.west)
+      -- cycle;
+
+        % --- North-east corner ---
+      \fill[\AI@decorlinecolour]
+      ([xshift=-\AI@decorlineinset, yshift=0.5*\AI@sidetop]frame.east)
+      -- ([xshift=-\AI@decorlineinset + \AI@decorhw, yshift=\AI@sidetop + \AI@miter]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorarc + \AI@miter, yshift=\AI@yinner + \AI@decorhw]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorarc - 0.5*\AI@horzlen, yshift=\AI@yinner]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorarc - \AI@miter, yshift=\AI@yinner - \AI@decorhw]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorhw, yshift=\AI@sidetop - \AI@miter]frame.east)
+      -- cycle;
+
+      % --- South-east corner ---
+      \fill[\AI@decorlinecolour]
+      ([xshift=-\AI@decorlineinset, yshift=-0.5*\AI@sidetop]frame.east)
+      -- ([xshift=-\AI@decorlineinset + \AI@decorhw, yshift=-\AI@sidetop - \AI@miter]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorarc + \AI@miter, yshift=-\AI@yinner - \AI@decorhw]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorarc - 0.5*\AI@horzlen, yshift=-\AI@yinner]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorarc - \AI@miter, yshift=-\AI@yinner + \AI@decorhw]frame.east)
+      -- ([xshift=-\AI@decorlineinset - \AI@decorhw, yshift=-\AI@sidetop + \AI@miter]frame.east)
+      -- cycle;
+    },
+  }
+}

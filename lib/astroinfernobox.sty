@@ -200,6 +200,15 @@
 % Derived box type environments. Wrappers with extras.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% --- AIKATMdecorbox Environment ---
+% KATM box but with decorations (inner faded border)
+\NewDocumentEnvironment {AIDecorKATMbox} { O{} +m}
+{
+  \begin{AIKATMbox}[ AIboxstyleDecorKATM,  #1 ] {#2}
+}
+{
+  \end{AIKATMbox}
+}
 
 % ++++++++++ AIFancyKATMbox ++++++++++
 % A KATMbox with the title printed above, allowing overlapping

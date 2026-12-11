@@ -318,15 +318,14 @@ The gate is four meters wide and twice as tall. An ominous portcullis looking li
 \AINextChapterAfter[1cm][1cm]{\AIQuote[adjust=c, source=-Hellraiser]{The box. You opened it. We came.}}
 \chapter{Boxes} \label{ch:text_boxes}
 
-\section{Text Boxes}
-The module has three environments for setting text apart so that it is drawn to the reader's attention. |AIReadAloud| is used for text that a game master would read aloud.
+\section{Standard Text Boxes}
+The module has environments for setting text apart so that it is drawn to the reader's attention. |AIReadAloud| is used for text that a game master would read aloud.
 
 \begin{AIReadAloud}[colback=AIdarkbox] % Not sure why its colour needs to be set explicitly.
   As you approach this module you get a sense that the blood and tears of many generations went into its making. A cold feeling descends upon you as you type your first words.
 \end{AIReadAloud}
 
-\subsection{As an Aside}
-The other two environments are the |AIComment| and the |AISidebar|. The |AIComment| is breakable and can safely be used inline in the text.
+The other two basic environments are the |AIComment| and the |AISidebar|. The |AIComment| is breakable and can safely be used inline in the text.
 
 \begin{AIComment}{This Is a Comment Box!}
   A |AIComment| is a box for minimal highlighting of text. It lacks the ornamentation of |AISidebar|, but it can handle being broken over a column.
@@ -335,20 +334,21 @@ The other two environments are the |AIComment| and the |AISidebar|. The |AIComme
 The |AISidebar| is not breakable and is best used floated toward a page corner as it is below.
 
 \begin{AISidebar}[float=!b,coltext=AIwhite]{Behold the AISidebar!}
-  %\begin{AISidebar}{Behold the AISidebar!}
-  The |AISidebar| is used as a sidebar. It does not break over columns and is best used with a figure environment to float it to one corner of the page where the surrounding text can then flow around it.
+  The |AISidebar| is used as a sidebar. It does not break over columns
+  and is best used as a float that will find one corner of the page where the surrounding text can then flow around it.
 \end{AISidebar}
 
 Each box environment is defined as a |tcolorbox|, and can thus be customised
 via |tcolorbox| options. A number of ready-made box styles are
 described in section~\ref{sec:boxstyles}, \textbf{\nameref{sec:boxstyles}}.
 \newpage % Actually new column
-\subsection{The Key and the Machine}
+
+\section{Key and the Machine}
 The Key and the Machine introduced a new style for various elements and the Infernal \LaTeX{} provides boxes in a similar style.
-They are not exactly the same style, largely due to the elaborate Tikz code required for that.
+They are not exactly the same style, largely due to the elaborate Tikz code required.
 A decision was made to make a simpler box style that can be extended in the future depending on urge/demand.
 
-\vspace{0.3cm}
+\vfill
 \begin{AIKATMbox}{AIKATMbox}
   This is an |AIKATMbox|, which resembles The Key-and-the-Machine style.
   It takes the title as one mandatory argument (which can be empty), and optional tcolorbox options just like the other boxes.
@@ -356,7 +356,7 @@ A decision was made to make a simpler box style that can be extended in the futu
   Its transparency and colour should match that of The Key and the Machine.
 \end{AIKATMbox}
 
-\vspace{0.3cm}
+\vfill
 \begin{AIFancyKATMbox}[titlefont=\AIfontBeryllium, titlestyle=\fontsize{30}{36}\selectfont]{AIFancyKATMbox}
   This is the fancy version, which is a generalisation of the weapon stat boxes in The Key and the Machine.
   \begin{AITable}[header=Special keys, fatfirst=false, afterspace=false]{lX}
@@ -366,7 +366,13 @@ A decision was made to make a simpler box style that can be extended in the futu
   \end{AITable}
 \end{AIFancyKATMbox}
 
-% \newpage % Actually new column
+\vfill
+\begin{AIDecorKATMbox}{Decor}
+  Even more like The Key and the Machine with |AIDecorKATMbox|, which
+  has an inner faded frame.
+\end{AIDecorKATMbox}
+
+
 \chapter{Tables} \label{ch:tables}
 The |AITable| environment is provided for consistent table looks.
 It colours the even rows and is set to the width of a line by default.
