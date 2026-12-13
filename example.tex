@@ -376,18 +376,18 @@ A decision was made to make a simpler box style that can be extended in the futu
 \end{AIDecorKATMbox}
 
 \vfill
-\begin{AIFancyKATMbox}[
+\begin{AIFancyDecorKATMbox}[
   titlefont=\AIfontMinster,
   titlestyle=\fontsize{36}{42}\selectfont,
   titlegap=0.1cm,
-  AIboxstyleDecorKATM,
+  %AIboxstyleDecorKATM,
   AIdecorlinecolour=AIundyingblue,
   colframe=AIpaleblue]
   {Fancy Decorated}
-  |AIFancyKATMbox| can also be decorated. The inner border colour can be
+  |AIFancyDecorKATMbox| is extra all. The inner border colour can be
   changed on all decorated KATM boxes with |AIdecorlinecolour|.
   Here we also change the outer border with |colframe|.
-\end{AIFancyKATMbox}
+\end{AIFancyDecorKATMbox}
 
 \chapter{Tables} \label{ch:tables}
 The |AITable| environment is provided for consistent table looks.
@@ -1282,9 +1282,9 @@ The Red Gods demanded it.
 \vfill
 
 \begin{AIKATMbox}[AIboxstyleDecorKATM] {The Key and the Machine}
-  An |AIKATMbox| can be styled with |AIboxstyleDecorKATM| to get an
-  even more KATM-like look. This box style was not made for use with
-  non-KATM boxes.
+  An |AIKATMbox| can be given an even more KATM-like look with |AIboxstyleDecorKATM|.
+  A proper |AIDecorKATMbox| is usually a better choice.
+  This box style was not made for use with non-KATM boxes.
 \end{AIKATMbox}
 
 

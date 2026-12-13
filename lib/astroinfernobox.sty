@@ -200,7 +200,7 @@
 % Derived box type environments. Wrappers with extras.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% --- AIKATMdecorbox Environment ---
+% --- AIDecorKATMbox Environment ---
 % KATM box but with decorations (inner faded border)
 \NewDocumentEnvironment {AIDecorKATMbox} { O{} +m}
 {
@@ -295,4 +295,13 @@
 % ----
   {
   \end{AIKATMbox}
+}
+
+% --- AIFancyDecorKATMbox Environment ---
+\NewDocumentEnvironment{AIFancyDecorKATMbox}{ O{} +m }
+{
+  \begin{AIFancyKATMbox}[ AIboxstyleDecorKATM,  #1 ] {#2}
+}
+{
+  \end{AIFancyKATMbox}
 }

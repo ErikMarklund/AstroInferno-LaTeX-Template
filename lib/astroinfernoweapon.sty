@@ -52,7 +52,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % The AIWeapon environment
 %
-% It takes tcolorbox options, AND specific options (only core/katm for now).
+% It takes tcolorbox options, AND specific options (core/katm/katmdecor).
 % We need to strip the specific options early, then pass on the remaining options.
 
 % Variable to store options to be passed on.
@@ -71,6 +71,7 @@
 \tcbset{
   AI_weapon_style_core/.style = {},
   AI_weapon_style_katm/.style = {fontupper=\normalfont},
+  AI_weapon_style_katmdecor/.style = {fontupper=\normalfont},
 }
 
 % Define keys for the AIWeapon optional argument, stores unknown options for later.
