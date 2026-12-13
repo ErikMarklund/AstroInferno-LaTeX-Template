@@ -77,7 +77,7 @@
 % Define keys for the AIWeapon optional argument, stores unknown options for later.
 \keys_define:nn { astroinferno / weapon / specific }
 {
-  weaponstyle .choices:nn = { {}, core, katm }
+  weaponstyle .choices:nn = { {}, core, katm, katmdecor }
   { \tl_set:Nn \l_weapon_style_tl {#1} },
   weaponstyle .initial:n = {},
 
@@ -90,6 +90,7 @@
     }
   }
 }
+
 
 % Shared helper function used by AIWeapon(*) to avoid code redundancy.
 % #1 = star bool, #2 = optional arguments, #3 = title
@@ -137,10 +138,10 @@
   titlefont .initial:n = \l__AI_weapon_title_family_tl,
   titlestyle .code:n = {\tl_set:Nn \l_weapon_titlestyle_tl { #1 \selectfont }},
   titlestyle .initial:n = \l__AI_weapon_title_style_tl,
-  titlegap .dim_set:N = \l_weapon_titlegap_dim, % gap between title baseline and box edge. KATM only.
+  titlegap .dim_set:N = \l_weapon_titlegap_dim, % gap between title baseline and box edge. KATM variants only.
   titlegap .initial:n = 0.3cm,
   titlegap .value_required:n = true,
-  decorcolour .tl_set:N  = \l_weapon_decorcolour_tl, % Only used by katm for now. Sets frame and description colour.
+  decorcolour .tl_set:N  = \l_weapon_decorcolour_tl, % Only used by katm/katmdecor for now. Sets frame and description colour.
   decorcolour .initial:n = {},
   % 
   description .tl_set:N  = \l_weapon_description_tl,
@@ -174,12 +175,12 @@
   %
   imagecode .tl_set:N  = \l_weapon_imagecode_tl,
   imagecode .initial:n  = {},
-  % lore only relevant for katm, printed under all stats and features.
+  % lore only relevant for katm/katmdecor, printed under all stats and features.
   % mechanics is an AINested, lore is just text.
   lore .tl_set:N = \l_weapon_lore_tl,
   lore .initial:n = {},
   lore .value_required:n = true,
-  % Cation for katm weapons.
+  % Cation for katm/katmdecor weapons.
   caption .tl_set:N = \l_weapon_caption_tl,
   caption .initial:n = {},
   caption .value_required:n = true,
@@ -383,8 +384,12 @@
   \group_end:
 }
 
+\NewDocumentCommand{\__AIWeaponData_katmdecor}{o}
+{ \__AIWeaponData_katm[#1] }
+
 \dim_new:N \l_katm_title_height_dim
 \box_new:N \l_katm_title_box
+\tl_new:N \l__weapon_box_env_tl
 
 \NewDocumentCommand{\__AIWeaponData_katm}{o}
 {
@@ -392,6 +397,16 @@
 
   % Inject image code here
   \tl_if_empty:NF \l_weapon_imagecode_tl { \tl_use:N \l_weapon_imagecode_tl \par}
+
+  \tl_if_eq:NnTF \l_weapon_style_tl { katmdecor }
+  { \tl_set:Nn \l__weapon_box_env_tl { AIFancyDecorKATMbox } }
+  { \tl_set:Nn \l__weapon_box_env_tl { AIFancyKATMbox } }
+
+  \bool_if:nTF {
+      \str_if_eq_p:Vn \l_weapon_style_tl { katmdecor }  && ! \tl_if_empty_p:N \l_weapon_decorcolour_tl
+    }
+    { \tcbset{ AI_katm_decor_variant/.style = { AIdecorlinecolour = \l_weapon_decorcolour_tl } } }
+    { \tcbset{ AI_katm_decor_variant/.style = {} } }
 
   % Starred version should float, be full-witdth.
 
@@ -402,10 +417,11 @@
   { \tcbset{ AI_katm_weapon_variant/.style = {} } }
   % We rely on AIFancyKATMbox, passing a few keys and overriding a few
   % defaults to mimic weapon boxes in KATM.
-  \begin{AIFancyKATMbox}[
+  \begin{ \l__weapon_box_env_tl } [
     titlefont = \l_weapon_titlefont_tl,
     titlestyle = \l_weapon_titlestyle_tl,
     colframe=\l_weapon_decorcolour_tl,
+    AI_katm_decor_variant,
     left = 15pt,
     right = 15pt,
     top = 15pt,
@@ -435,7 +451,7 @@
     %
     % Print lore
     \l_weapon_lore_tl
-  \end{AIFancyKATMbox}
+  \end{\l__weapon_box_env_tl}
   %
   \bool_if:NTF \l_weapon_star_bool {
     \hfill
