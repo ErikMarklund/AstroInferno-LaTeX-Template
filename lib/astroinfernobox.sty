@@ -277,7 +277,7 @@
       % Use default KATMbox keys except overlay to render title,
       % notitle, and 'enlarge top by' to create space above for the title.
       enlarge~top~by = \dim_eval:n { \l__fancykatm_titleheight_dim + \l__fancykatm_titlegap_dim },
-      overlay={
+      finish={
         \exp_not:N \node[
         anchor=base,
         inner~sep=0pt,

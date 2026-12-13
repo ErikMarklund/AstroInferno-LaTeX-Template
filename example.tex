@@ -314,8 +314,8 @@ This ditch has a board spanning it. Someone has rubbed it down with grease.
 \AISubArea{Gate}
 The gate is four meters wide and twice as tall. An ominous portcullis looking like a guillotine blade hangs over any souls passing through.
 
-\AINextChapterBefore[1.5cm]{}
-\AINextChapterAfter[1cm][1cm]{\AIQuote[adjust=c, source=-Hellraiser]{The box. You opened it. We came.}}
+%\AINextChapterBefore[1.5cm]{}
+\AINextChapterAfter[1cm][0.5cm]{\AIQuote[adjust=c, source=-Hellraiser]{The box. You opened it. We came.}}
 \chapter{Boxes} \label{ch:text_boxes}
 
 \section{Standard Text Boxes}
@@ -358,7 +358,10 @@ A decision was made to make a simpler box style that can be extended in the futu
 
 \vfill
 \begin{AIFancyKATMbox}[titlefont=\AIfontBeryllium, titlestyle=\fontsize{30}{36}\selectfont]{AIFancyKATMbox}
-  This is the fancy version, which is a generalisation of the weapon stat boxes in The Key and the Machine.
+  This is the fancy version, placing the title above the box.
+  A generalisation of the weapon stat boxes in The Key and the Machine
+  (p.~\ref{sec:KATMweapons}).
+  \vspace{-0.2cm}
   \begin{AITable}[header=Special keys, fatfirst=false, afterspace=false]{lX}
     |titlefont| & set the font for the title \\
     |titlestyle| & colour, size, etc. \\
@@ -372,6 +375,19 @@ A decision was made to make a simpler box style that can be extended in the futu
   has an inner faded frame.
 \end{AIDecorKATMbox}
 
+\vfill
+\begin{AIFancyKATMbox}[
+  titlefont=\AIfontMinster,
+  titlestyle=\fontsize{36}{42}\selectfont,
+  titlegap=0.1cm,
+  AIboxstyleDecorKATM,
+  AIdecorlinecolour=AIundyingblue,
+  colframe=AIpaleblue]
+  {Fancy Decorated}
+  |AIFancyKATMbox| can also be decorated. The inner border colour can be
+  changed on all decorated KATM boxes with |AIdecorlinecolour|.
+  Here we also change the outer border with |colframe|.
+\end{AIFancyKATMbox}
 
 \chapter{Tables} \label{ch:tables}
 The |AITable| environment is provided for consistent table looks.
@@ -1199,8 +1215,10 @@ figure out how to load your new fonts.
   caps. Note that some text features might not work within the
   text surrounding the dropcap.}
 
-\AINextChapterBefore[2.5cm]{} % Just a newline as space above, but the fontsize is enormous
-\AINextChapterAfter{\normalsize \vspace{1cm}}
+%\AINextChapterBefore[2.5cm]{} % Just a newline as space above, but
+%the fontsize is enormous
+\AINextChapterBefore[1.5cm]{} % Just a newline as space above, but the fontsize is enormous
+\AINextChapterAfter[1.2cm]{}
 \chapter{Box Customisation} \label{ch:box_customisation}
 \AIPlaceNewBackground*{img/alchemy.jpg}
 \section{Transparency}
@@ -1227,7 +1245,6 @@ It is however often more convenient to just pass a box style among the optional 
     Those can however be set manually via the optional arguments to the box.
     In contrast, passing the boxstyle as an optional argument \emph{can} change those properties.}
 
-\newpage % Actually new column
 \subsection{Pointy Banner}
 For example, to give a comment box the pointy banner style used by the default sidebar, we pass
 |AIboxstylePointyBanner| as an option to |AIComment|.
@@ -1262,6 +1279,14 @@ The Red Gods demanded it.
 \begin{AIComment}[AIboxstyleKATM] {The Key and the Machine}
   Also available as box style |AIboxstyleKATM|. A proper |AIKATMbox| is usually a better choice.
 \end{AIComment}
+\vfill
+
+\begin{AIKATMbox}[AIboxstyleDecorKATM] {The Key and the Machine}
+  An |AIKATMbox| can be styled with |AIboxstyleDecorKATM| to get an
+  even more KATM-like look. This box style was not made for use with
+  non-KATM boxes.
+\end{AIKATMbox}
+
 
 \AIMakeElementImagepage[
 image=img/astro-inferno-logo-kit/Astrogram,
