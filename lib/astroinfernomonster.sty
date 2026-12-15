@@ -178,8 +178,7 @@
 % Render traits. Should only be used internally.
 \NewDocumentCommand{\__AIMonsterTraits}{}
 {
-  \str_case:nn {\l_monster_style_tl}
-  {
+  \str_case:Vn \l_monster_style_tl {
     {core} {\dim_set:Nn \l_tmpa_dim {0.4em}}
     {katm} {\dim_set:Nn \l_tmpa_dim {0.8em}}
     {katmdecor} {\dim_set:Nn \l_tmpa_dim {0.8em}}
@@ -218,7 +217,7 @@
     {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_quantity_tl}}}\hfill\null\\[0.3em]}
 
     % katm does traits before troubles
-    \str_case:nn {\l_monster_style_tl} {
+    \str_case:Vn \l_monster_style_tl {
       {katm} { \__AIMonsterTraits }
       {katmdecor} { \__AIMonsterTraits }
     }
@@ -424,7 +423,7 @@
       \tl_if_empty:NT \l_monster_style_tl
       { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
 
-      \bool_if:nTF { \str_if_eq_p:nn {\l_monster_style_tl} {katm} || \str_if_eq_p:nn {\l_monster_style_tl} {katmdecor} }
+      \bool_if:nTF { \str_if_eq_p:Vn \l_monster_style_tl {katm} || \str_if_eq_p:Vn \l_monster_style_tl {katmdecor} }
       {
         % ===- Key and the Machine style -===
         %
