@@ -17,8 +17,14 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 * AIFancyDecorKATMbox
 * New weaponstyle katmdecor, to make katm weapons with decor.
 * New monsterstyle katmdecor, to make katm monsters with decor.
+* Unknown keys get passed to the tcolorboxes in katm(decor) style
+  weapons and monsters from \AI[Weapon|Monster]Data.
 
 ### Changed
+
+* decorolour removed from AIWeaponData keys. Easier to keep
+  functionality robust with fewer overrides. Pass the keys colframe,
+  coltitle (and AIdecorlinecolour if katmdecor) instead.
 
 ## [1.1.7] - 2026-12-10
 

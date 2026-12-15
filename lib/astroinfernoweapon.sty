@@ -128,6 +128,8 @@
 { \__weapon_begin:Nnn \c_true_bool {#1} {#2} }
 { \end{__AIWeapon} }
 
+% Used to pass on unknown options as tcb options to KATM-style boxes
+\tl_new:N \l__weapon_data_tcb_options_tl
 
 \keys_define:nn { astroinferno / weapon / weapondata }
 {
@@ -186,7 +188,19 @@
   caption .value_required:n = true,
   captionstyle .tl_set:N = \l_weapon_captionstyle_tl,
   captionstyle .initial:n = {\centering \it \AIquoteFont},
-  captionstyle .value_required:n = true
+  captionstyle .value_required:n = true,
+  %
+  % Forward unrecognized keys to KATM / DecorKATM boxes
+  unknown .code:n = {
+    \tl_if_empty:VTF \l_keys_value_tl {
+      % Standalone keys without value
+      \tl_put_right:Nx \l__weapon_data_tcb_options_tl { , \exp_not:V \l_keys_key_str }
+    } {
+      % Key = Value
+      \tl_put_right:Nx \l__weapon_data_tcb_options_tl
+      { , \exp_not:V \l_keys_key_str = { \exp_not:V \l_keys_value_tl } }
+    }
+  }
 }
 
 \dim_new:N \l_lmargin_dim % page-spanning variant should have a space before title
@@ -393,6 +407,7 @@
 
 \NewDocumentCommand{\__AIWeaponData_katm}{o}
 {
+  \tl_clear:N \l__weapon_data_tcb_options_tl
   \keys_set:nn { astroinferno / weapon / weapondata } {#1}
 
   % Inject image code here
@@ -402,27 +417,30 @@
   { \tl_set:Nn \l__weapon_box_env_tl { AIFancyDecorKATMbox } }
   { \tl_set:Nn \l__weapon_box_env_tl { AIFancyKATMbox } }
 
-  \bool_if:nTF {
-      \str_if_eq_p:Vn \l_weapon_style_tl { katmdecor }  && ! \tl_if_empty_p:N \l_weapon_decorcolour_tl
-    }
-    { \tcbset{ AI_katm_decor_variant/.style = { AIdecorlinecolour = \l_weapon_decorcolour_tl } } }
-    { \tcbset{ AI_katm_decor_variant/.style = {} } }
-
   % Starred version should float, be full-witdth.
 
-  \bool_if:NTF \l_weapon_star_bool
+  \bool_if:NTF \l_weapon_star_bool {
   % 0.5\textwidth for now. Adjust later? Make adjustable?
   % nobeforeafter and bottom to solve alignment with right caption.
-  { \tcbset{ AI_katm_weapon_variant/.style = { width = 0.5\textwidth, nobeforeafter, box~align = bottom, } } }
-  { \tcbset{ AI_katm_weapon_variant/.style = {} } }
+    \use:x { \exp_not:N \tcbset {
+        AI_katm_weapon_variant/.style = {
+          width = 0.5\textwidth,
+          nobeforeafter,
+          box~align = bottom
+          \exp_not:V \l__weapon_data_tcb_options_tl
+        } }
+    }
+  } { \use:x { \exp_not:N \tcbset {
+        AI_katm_weapon_variant/.style = { \exp_not:V \l__weapon_data_tcb_options_tl }
+      } }
+  }
+
   % We rely on AIFancyKATMbox, passing a few keys and overriding a few
   % defaults to mimic weapon boxes in KATM.
   \begin{ \l__weapon_box_env_tl } [
     titlefont = \l_weapon_titlefont_tl,
     titlestyle = \l_weapon_titlestyle_tl,
     titlegap = \l_weapon_titlegap_dim,
-    colframe=\l_weapon_decorcolour_tl,
-    AI_katm_decor_variant,
     left = 15pt,
     right = 15pt,
     top = 15pt,
@@ -432,7 +450,7 @@
 
     \begin{center}
       {
-        \color{\l_weapon_decorcolour_tl}
+        \color{tcbcoltitle}
         \AIfontMuara\Large
         \AITier{\l_weapon_tier_int}~\l_weapon_description_tl
       }\\[0.1cm]
