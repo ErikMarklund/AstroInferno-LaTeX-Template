@@ -16,6 +16,7 @@ This changelog is now flushed to only incorporate changes for the Astro Inferno 
 * AIDecorKATMbox and underlying AIboxstyleDecorKATM style.
 * AIFancyDecorKATMbox
 * New weaponstyle katmdecor, to make katm weapons with decor.
+* New monsterstyle katmdecor, to make katm monsters with decor.
 
 ### Changed
 

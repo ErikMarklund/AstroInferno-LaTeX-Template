@@ -7,6 +7,13 @@
   \tl_set:Nn \l_monster_global_style_tl {#1}
 }
 
+% Used to choose box type for KATM-style monsters
+\tl_new:N \l__monster_box_env_tl
+\tl_clear:N \l__monster_box_env_tl
+
+% Used to pass on unknown options as tcb options to KATM-style boxes
+\tl_new:N \l__monster_tcb_options_tl
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Monster environments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -55,19 +62,19 @@
   quantity .initial:n  = {},
   quantity .value_required:n  = true,
   % Troubles and endtroubles should be AINested lists,
-  %   katm: {action > description > mechanics ; ...}
+  %   katm/katmdecor: {action > description > mechanics ; ...}
   %   core: {action > combined description/mechanics ; ...}
   troubles .tl_set:N  = \l_monster_troubles_tl,
   troubles .initial:n  = {},
   troubles .value_required:n  = true,
   % AINested list
-  %   katm: {action > narrative > description > mechanics ; ...}
+  %   katm/katmdecor: {action > narrative > description > mechanics ; ...}
   %   cofre: {action > combined ; ...}
   endtroubles .tl_set:N  = \l_monster_end_troubles_tl,
   endtroubles .initial:n  = {},
   endtroubles .value_required:n  = true,
   % AINested list
-  % katm: {weakness > mechanics ; ...}
+  % katm/katmdecor: {weakness > mechanics ; ...}
   % core: {weakness > mechanics ; ...} (not featured in core rulebook)
   weakness .tl_set:N  = \l_monster_weakness_tl,
   weakness .initial:n  = {},
@@ -86,7 +93,7 @@
   harvestchoose .tl_set:N = \l_monster_harvestchoose_tl,
   harvestchoose .initial:n  = one,
   harvestchoose .value_required:n  = true,
-  % Extra space under endtroubles/weakness box. katm only.
+  % Extra space under endtroubles/weakness box. katm/katmdecor only.
   harvestgap .tl_set:N = \l_monster_harvestgap_tl,
   harvestgap .initial:n  = {0.2cm},
   harvestgap .value_required:n  = true,
@@ -95,13 +102,24 @@
   lootqty .value_required:n  = true,
   lootblood .tl_set:N  = \l_monster_lootblood_tl,
   lootblood .initial:n  = -~unknown~-,
-  lootblood .value_required:n  = true  
+  lootblood .value_required:n  = true,
+  % Forward unrecognized keys to KATM boxes
+  unknown .code:n = {
+    \tl_if_empty:VTF \l_keys_value_tl {
+      % Standalone keys without value
+      \tl_put_right:Nx \l__monster_tcb_options_tl { , \exp_not:V \l_keys_key_str }
+    } {
+      % Key = Value
+      \tl_put_right:Nx \l__monster_tcb_options_tl
+        { , \exp_not:V \l_keys_key_str = { \exp_not:V \l_keys_value_tl } }
+    }
+  }
 }
 
 \keys_define:nn { astroinferno / monster / general }
 {
-  % Choose between katm, core. Will determine how troubles are rendered.
-  monsterstyle .choices:nn = { {}, core, katm }
+  % Choose between katm, katmdecor, core.
+  monsterstyle .choices:nn = { {}, core, katm, katmdecor }
   { \tl_set:Nn \l_monster_style_tl {#1} },
   monsterstyle .initial:n = {},
 }
@@ -130,6 +148,7 @@
 
 \NewDocumentCommand{\AIMonsterData} {O{}}
 {
+  \tl_clear:N \l__monster_tcb_options_tl
   \keys_set:nn { astroinferno / monster / monsterdata } {#1}
   
   \AIMonsterStats
@@ -146,8 +165,10 @@
   % We enclose in a group to not let changes from \keys_set leak out.
   \group_begin:
   % If something has been provided, use those values and override everything else with defaults.
-  \IfNoValueF {#1}
-  { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
+  \IfNoValueF {#1} {
+    \tl_clear:N \l__monster_tcb_options_tl
+    \keys_set:nn { astroinferno / monster / monsterdata } {#1}
+  }
 }
 % - - - -
 { % End
@@ -157,9 +178,13 @@
 % Render traits. Should only be used internally.
 \NewDocumentCommand{\__AIMonsterTraits}{}
 {
-  \tl_if_eq:VnTF {\l_monster_style_tl} {katm}
-  {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_traits_tl}}}\hfill\null\\[0.8em]} % katm
-  {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_traits_tl}}}\hfill\null\\[0.4em]} % core
+  \str_case:nn {\l_monster_style_tl}
+  {
+    {core} {\dim_set:Nn \l_tmpa_dim {0.4em}}
+    {katm} {\dim_set:Nn \l_tmpa_dim {0.8em}}
+    {katmdecor} {\dim_set:Nn \l_tmpa_dim {0.8em}}
+  }
+  \hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_traits_tl}}}\hfill\null\\[\l_tmpa_dim]
 }
 
 % Render name and stats
@@ -193,8 +218,10 @@
     {\hfill\MakeUppercase{\textbf {\scriptsize{\l_monster_quantity_tl}}}\hfill\null\\[0.3em]}
 
     % katm does traits before troubles
-    \tl_if_eq:VnT {\l_monster_style_tl} {katm}
-    { \__AIMonsterTraits }
+    \str_case:nn {\l_monster_style_tl} {
+      {katm} { \__AIMonsterTraits }
+      {katmdecor} { \__AIMonsterTraits }
+    }
 
   \end{__AIMonsterEnclosure}
 }
@@ -203,7 +230,7 @@
 {
   \begin{__AIMonsterEnclosure}[#1]
     % core does traits here instead
-    \tl_if_eq:VnF {\l_monster_style_tl} {katm}
+    \tl_if_eq:VnT {\l_monster_style_tl} {core}
     {\__AIMonsterTraits}
 
     {\small{\l_monster_description_tl}\\[1em]}
@@ -268,11 +295,29 @@
  \vspace{\baselineskip} % Add vertical space after the lists
 }
 
+% Helper function for choosing box environment based on monster style.
+% Assumes katm or katm-derived style.
+\cs_new:Nn \__monster_choose_katm_box_type:
+{
+  \str_case:VnF \l_monster_style_tl {
+    { katm } { AIKATMbox }
+    { katmdecor } { AIDecorKATMbox }
+  } {}
+}
+
 % Render (end)troubles Key and the Machine style
 \NewDocumentCommand{\__katm_troubles}{}
 {
+  % Choose box environment according to style.
+  \tl_set:Nx \l__monster_box_env_tl { \__monster_choose_katm_box_type: }
+
+  % Build style from any forwarded unknown keys
+  \use:x {
+    \exp_not:N \tcbset { AI_katm_monster_variant/.style = { \exp_not:V \l__monster_tcb_options_tl } }
+  }
+
   % Troubles
-  \begin{AIKATMbox}{Trouble}
+  \begin{ \l__monster_box_env_tl } [ AI_katm_monster_variant ] {Trouble}
     \small
     \begin{itemize}
       \AINestedUnroll{\l_monster_troubles_tl} {
@@ -287,10 +332,10 @@
         }
       }
     \end{itemize}
-  \end{AIKATMbox}
+  \end{ \l__monster_box_env_tl }
 
   % End troubles
-  \begin{AIKATMbox}{End~Trouble}
+  \begin{ \l__monster_box_env_tl } [ AI_katm_monster_variant ] {End~Trouble}
     \small
     \begin{itemize}
       \AINestedUnroll{\l_monster_end_troubles_tl} {
@@ -311,12 +356,12 @@
         }
       }
     \end{itemize}
-  \end{AIKATMbox}
+  \end{ \l__monster_box_env_tl }
 
   % Make weakness box if non-empty weakness option
   \tl_if_eq:VnF {\l_monster_weakness_tl} {}
   {
-    \begin{AIKATMbox}{Weakness}
+    \begin{ \l__monster_box_env_tl } [ AI_katm_monster_variant ] {Weakness}
       \color{AIkatmboxteal}
       \small
       \begin{itemize}
@@ -326,7 +371,7 @@
           \tl_if_empty:NF \l__trouble_mechanics_tl {\textbf{:}~{\color{AIwhite} \l__trouble_mechanics_tl}}
         }
       \end{itemize}
-    \end{AIKATMbox}
+    \end{ \l__monster_box_env_tl }
   }
   \vspace{0.15cm}
 }
@@ -341,9 +386,11 @@
   { \keys_set:nn { astroinferno / monster / monsterdata } {#1} }
 
   \noindent
-  \tl_if_eq:VnTF \l_monster_style_tl {katm}
-  { \__katm_troubles } % Do Key and the Machine style
-  { \__core_troubles } % Fallback on core rulebook style
+  \str_case:Vn { \l_monster_style_tl } {
+    {core} { \__core_troubles }
+    {katm} { \__katm_troubles }
+    {katmdecor} { \__katm_troubles }
+  }
 
   \group_end:
 }
@@ -377,7 +424,7 @@
       \tl_if_empty:NT \l_monster_style_tl
       { \tl_set:NV \l_monster_style_tl \l_monster_global_style_tl }
 
-      \tl_if_eq:VnTF {\l_monster_style_tl} {katm}
+      \bool_if:nTF { \str_if_eq_p:nn {\l_monster_style_tl} {katm} || \str_if_eq_p:nn {\l_monster_style_tl} {katmdecor} }
       {
         % ===- Key and the Machine style -===
         %

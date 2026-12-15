@@ -670,7 +670,7 @@ value to |AIMonster|, which effectively changes the padding between the title an
 \newpage
 \switchonecolumn
 \section{Monster style}
-With the option |monsterstyle = katm| you get The-Key-and-the-Machine--style
+With the option |monsterstyle = katm| or |katmdecor| you get The-Key-and-the-Machine--style
 adversaries instead of the Core-Rulebook style.
 Default monster style is |core|, for Core-Rulebook look. Other styles may come
 in the future.
@@ -687,7 +687,9 @@ set the style for all subsequent adversaries. Setting
 \vspace{0.5cm} % Make a gap before twocolumn returns.
 \switchtwocolumn
 
-\begin{AIMonster}[monsterstyle = katm]{Void cult accolyte}
+\AIMonsterStyle{katmdecor}
+
+\begin{AIMonster}{Void cult accolyte}
   \AIMonsterData [
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.0cm,
@@ -726,7 +728,7 @@ The other parts can also be rendered separately with |\AIMonsterStats|,
 |\AIMonsterTroubles|, and |\AIMonsterDescription|.
 \newpage
 
-\begin{AIMonster}[monsterstyle = katm]{Void cult demagogue}
+\begin{AIMonster}{Void cult demagogue}
   \AIMonsterData [
   titlepreamble = \rule{0pt}{1.5cm},
   titleheight=1.5cm,
