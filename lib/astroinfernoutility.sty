@@ -81,9 +81,18 @@
 \NewExpandableDocumentCommand\ROM{m}
   { \int_to_Roman:n {#1} } 
 
+% Variables to customise error printing for tier commands.
+\int_new:N \l__AI_tier_error_max_int
+\int_set:Nn \l__AI_tier_error_max_int {1}
+\tl_new:N \l__AI_tier_error_tiertype_tl
+\tl_clear:N \l__AI_tier_error_tiertype_tl
+
 \msg_new:nnnn { astroinferno } { invalid-tier }
-{ Invalid~tier~'#1'~provided! }
-{ Tier~must~be~an~integer~between~1~and~5. }
+{ Invalid~
+  \tl_if_empty:VF \l__AI_tier_error_tiertype_tl
+  {\l__AI_tier_error_tiertype_tl \c_space_tl}
+  tier~'#1'~provided! }
+{ Tier~must~be~an~integer~between~1~and~\int_use:N \l__AI_tier_error_max_int. }
 
 % Print tiers (e.g., Ordinary II).
 \NewExpandableDocumentCommand\AITier{m}
@@ -94,7 +103,11 @@
     {3} {Excellent\nobreakspace\ROM{#1}}
     {4} {Masterful\nobreakspace\ROM{#1}}
     {5} {Excellent\nobreakspace\ROM{#1}}
-  } {}
+  } {
+    \int_set:Nn \l__AI_tier_error_max_int {5}
+    \tl_clear:N \l__AI_tier_error_tiertype_tl
+    \msg_error:nnn { astroinferno } { invalid-tier } { #1 }
+  }
 }
 
 % Print distances (e.g., Room II).
@@ -106,7 +119,11 @@
     {3} {Hall\nobreakspace\ROM{#1}}
     {4} {Palace\nobreakspace\ROM{#1}}
     {5} {City\nobreakspace\ROM{#1}}
-  } {\msg_error:nnn { astroinferno } { invalid-tier } { #1 }}
+  } {
+    \int_set:Nn \l__AI_tier_error_max_int {5}
+    \tl_set:Nn \l__AI_tier_error_tiertype_tl {distance}
+    \msg_error:nnn { astroinferno } { invalid-tier } { #1 }
+  }
 }
 
 % Print damage tiers (e.g., Mutilate III).
@@ -140,7 +157,11 @@
     {2} {Volume\nobreakspace\ROM{#1}}
     {3} {Book\nobreakspace\ROM{#1}}
     {4} {Grimoire\nobreakspace\ROM{#1}}
-  } {\msg_error:nnn { astroinferno } { invalid-tier } { #1 }}
+  } {
+    \int_set:Nn \l__AI_tier_error_max_int {4}
+    \tl_set:Nn \l__AI_tier_error_tiertype_tl {tome}
+    \msg_error:nnn { astroinferno } { invalid-tier } { #1 }
+  }
 }
 
 % Print bonuses. 3 -> +3, -2 -> -2, 0 -> +0. Mainly for internal use.
