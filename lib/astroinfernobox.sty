@@ -260,7 +260,7 @@
   % 1. Render title in a virtual box
   \tl_set:Nn \l__fancykatm_titletext_tl {
     \l__fancykatm_titlefont_tl
-    \l__fancykatm_titlestyle_tl
+    \l__fancykatm_titlestyle_tl\selectfont
     #2
   }
   \vbox_set:Nn \l__fancykatm_title_box { \centering \tl_use:N \l__fancykatm_titletext_tl }
